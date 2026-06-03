@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#7C3AED</color>
+    <color name="lf_background">#07070D</color>
+    <color name="lf_primary">#7C3AED</color>
+    <string name="app_name">LearnForge</string>
+    <style name="Theme.LearnForge" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/lf_background</item>
+        <item name="android:statusBarColor">@color/lf_background</item>
+        <item name="android:navigationBarColor">@color/lf_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

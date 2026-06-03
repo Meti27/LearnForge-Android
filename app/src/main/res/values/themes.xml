@@ -1,0 +1,10 @@
+<resources>
+    <!-- Compose drives all theming; this base theme only sets the window
+         background and system bar colors so there is no light flash on launch. -->
+    <style name="Theme.LearnForge" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/lf_background</item>
+        <item name="android:statusBarColor">@color/lf_background</item>
+        <item name="android:navigationBarColor">@color/lf_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
