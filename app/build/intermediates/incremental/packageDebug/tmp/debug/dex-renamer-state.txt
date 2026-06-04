@@ -1,18 +1,18 @@
-#Wed Jun 03 18:13:31 GMT-01:00 2026
-base.0=/home/meti/AndroidStudioProjects/LearnForge/app/build/intermediates/dex/debug/mergeExtDexDebug/classes.dex
-base.1=/home/meti/AndroidStudioProjects/LearnForge/app/build/intermediates/dex/debug/mergeProjectDexDebug/0/classes.dex
-base.10=/home/meti/AndroidStudioProjects/LearnForge/app/build/intermediates/dex/debug/mergeProjectDexDebug/8/classes.dex
-base.11=/home/meti/AndroidStudioProjects/LearnForge/app/build/intermediates/dex/debug/mergeProjectDexDebug/9/classes.dex
-base.12=/home/meti/AndroidStudioProjects/LearnForge/app/build/intermediates/dex/debug/mergeExtDexDebug/classes2.dex
-base.13=/home/meti/AndroidStudioProjects/LearnForge/app/build/intermediates/dex/debug/mergeExtDexDebug/classes3.dex
-base.2=/home/meti/AndroidStudioProjects/LearnForge/app/build/intermediates/dex/debug/mergeProjectDexDebug/10/classes.dex
-base.3=/home/meti/AndroidStudioProjects/LearnForge/app/build/intermediates/dex/debug/mergeProjectDexDebug/12/classes.dex
-base.4=/home/meti/AndroidStudioProjects/LearnForge/app/build/intermediates/dex/debug/mergeProjectDexDebug/13/classes.dex
-base.5=/home/meti/AndroidStudioProjects/LearnForge/app/build/intermediates/dex/debug/mergeProjectDexDebug/15/classes.dex
-base.6=/home/meti/AndroidStudioProjects/LearnForge/app/build/intermediates/dex/debug/mergeProjectDexDebug/2/classes.dex
-base.7=/home/meti/AndroidStudioProjects/LearnForge/app/build/intermediates/dex/debug/mergeProjectDexDebug/3/classes.dex
-base.8=/home/meti/AndroidStudioProjects/LearnForge/app/build/intermediates/dex/debug/mergeProjectDexDebug/6/classes.dex
-base.9=/home/meti/AndroidStudioProjects/LearnForge/app/build/intermediates/dex/debug/mergeProjectDexDebug/7/classes.dex
+#Thu Jun 04 17:58:07 CEST 2026
+base.0=C\:\\Users\\User8768\\Desktop\\LearnForge-Android\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
+base.1=C\:\\Users\\User8768\\Desktop\\LearnForge-Android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
+base.10=C\:\\Users\\User8768\\Desktop\\LearnForge-Android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\8\\classes.dex
+base.11=C\:\\Users\\User8768\\Desktop\\LearnForge-Android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\9\\classes.dex
+base.12=C\:\\Users\\User8768\\Desktop\\LearnForge-Android\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex
+base.13=C\:\\Users\\User8768\\Desktop\\LearnForge-Android\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes3.dex
+base.2=C\:\\Users\\User8768\\Desktop\\LearnForge-Android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\10\\classes.dex
+base.3=C\:\\Users\\User8768\\Desktop\\LearnForge-Android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\12\\classes.dex
+base.4=C\:\\Users\\User8768\\Desktop\\LearnForge-Android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\13\\classes.dex
+base.5=C\:\\Users\\User8768\\Desktop\\LearnForge-Android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\15\\classes.dex
+base.6=C\:\\Users\\User8768\\Desktop\\LearnForge-Android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\2\\classes.dex
+base.7=C\:\\Users\\User8768\\Desktop\\LearnForge-Android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\3\\classes.dex
+base.8=C\:\\Users\\User8768\\Desktop\\LearnForge-Android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\6\\classes.dex
+base.9=C\:\\Users\\User8768\\Desktop\\LearnForge-Android\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\7\\classes.dex
 path.0=classes.dex
 path.1=0/classes.dex
 path.10=8/classes.dex

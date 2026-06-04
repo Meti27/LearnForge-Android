@@ -66,11 +66,11 @@ fun FlashCard(
             contentAlignment = Alignment.Center,
         ) {
             if (showingFront) {
-                FaceContent(label = "FRONT — tap to flip", text = front)
+                FaceContent(label = "tap to flip", text = front)
             } else {
                 // Counter-rotate the back so its content isn't mirrored.
                 Box(modifier = Modifier.graphicsLayer { rotationY = 180f }) {
-                    FaceContent(label = "BACK", text = back)
+                    FaceContent(label = "tap to see front", text = back)
                 }
             }
         }

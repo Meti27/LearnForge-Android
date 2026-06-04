@@ -2,6 +2,7 @@ package com.learnforge.android
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -18,8 +19,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Handle a deep link that opened this activity cold (e.g. first install).
-        intent?.let { SupabaseProvider.client.handleDeeplinks(it) }
+        // Handle a deep link that opened this activity cold (app was killed while browser was open).
+        handleOAuthDeeplink(intent)
         enableEdgeToEdge()
         setContent {
             LearnForgeTheme {
@@ -31,9 +32,19 @@ class MainActivity : ComponentActivity() {
     }
 
     // Called when the app is already running and the OAuth browser redirects back.
-    // singleTask launch mode ensures this runs instead of creating a new instance.
+    // singleTask launch mode ensures this fires instead of creating a new Activity instance.
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        SupabaseProvider.client.handleDeeplinks(intent)
+        setIntent(intent) // Must update the activity's intent so getIntent() returns the new one.
+        handleOAuthDeeplink(intent)
+    }
+
+    private fun handleOAuthDeeplink(intent: Intent?) {
+        if (intent == null) return
+        try {
+            SupabaseProvider.client.handleDeeplinks(intent)
+        } catch (e: Exception) {
+            Log.e("LearnForge", "Deep link handling failed", e)
+        }
     }
 }

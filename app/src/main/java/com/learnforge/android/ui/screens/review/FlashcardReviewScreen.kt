@@ -11,9 +11,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -69,7 +73,7 @@ fun FlashcardReviewScreen(
                 if (content.finished) {
                     SummaryView(content, onDone)
                 } else {
-                    ReviewView(content, onFlip = viewModel::flip, onRate = viewModel::rate)
+                    ReviewView(content, onFlip = viewModel::flip, onRate = viewModel::rate, onExit = onDone)
                 }
             }
         }
@@ -81,6 +85,7 @@ private fun ReviewView(
     content: ReviewContent,
     onFlip: () -> Unit,
     onRate: (String) -> Unit,
+    onExit: () -> Unit,
 ) {
     val card = content.cards[content.current]
 
@@ -97,12 +102,24 @@ private fun ReviewView(
             color = Primary,
             trackColor = Outline,
         )
-        Text(
-            text = "Card ${content.current + 1} of ${content.total}",
-            style = MaterialTheme.typography.labelMedium,
-            color = Muted,
-            modifier = Modifier.padding(top = 8.dp),
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "Card ${content.current + 1} of ${content.total}",
+                style = MaterialTheme.typography.labelMedium,
+                color = Muted,
+            )
+            IconButton(onClick = onExit) {
+                Icon(
+                    imageVector = Icons.Filled.Close,
+                    contentDescription = "Exit review",
+                    tint = Muted,
+                )
+            }
+        }
 
         Box(
             modifier = Modifier

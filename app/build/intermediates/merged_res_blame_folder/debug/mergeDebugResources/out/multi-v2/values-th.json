@@ -4,41 +4,24 @@
             "outputFile": "com.learnforge.android.app-mergeDebugResources-41:/values-th/values-th.xml",
             "map": [
                 {
-                    "source": "/home/meti/.gradle/caches/8.11.1/transforms/8bcffa1e0c98ef2a6d99d6cde510f32c/transformed/foundation/res/values-th/values-th.xml",
+                    "source": "C:\\Users\\User8768\\.gradle\\caches\\8.11.1\\transforms\\03f13af23ed1faf2e93bc3039b3089f8\\transformed\\browser-1.10.0\\res\\values-th\\values-th.xml",
                     "from": {
-                        "startLines": "2,3,4",
-                        "startColumns": "4,4,4",
-                        "startOffsets": "55,171,268",
-                        "endColumns": "115,96,94",
-                        "endOffsets": "166,263,358"
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,158,257,368",
+                        "endColumns": "102,98,110,97",
+                        "endOffsets": "153,252,363,461"
                     },
                     "to": {
-                        "startLines": "2,101,102",
-                        "startColumns": "4,4,4",
-                        "startOffsets": "105,10272,10369",
-                        "endColumns": "115,96,94",
-                        "endOffsets": "216,10364,10459"
+                        "startLines": "13,17,18,19",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "1207,1596,1695,1806",
+                        "endColumns": "102,98,110,97",
+                        "endOffsets": "1305,1690,1801,1899"
                     }
                 },
                 {
-                    "source": "/home/meti/.gradle/caches/8.11.1/transforms/b718055fdeaa2f2ce4ff47b8cb11a952/transformed/ui/res/values-th/values-th.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "107,215,301,378,475,576,664,749,834,920,1003,1089,1178,1251,1342,1417,1493,1569,1647,1714",
-                        "endColumns": "107,85,76,96,100,87,84,84,85,82,85,88,72,90,74,75,75,77,66,126",
-                        "endOffsets": "210,296,373,470,571,659,744,829,915,998,1084,1173,1246,1337,1412,1488,1564,1642,1709,1836"
-                    },
-                    "to": {
-                        "startLines": "3,11,12,14,15,16,20,21,88,89,90,91,92,93,94,95,96,98,99,100",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "221,1044,1130,1310,1407,1508,1904,1989,9168,9254,9337,9423,9512,9585,9676,9751,9827,10004,10082,10149",
-                        "endColumns": "107,85,76,96,100,87,84,84,85,82,85,88,72,90,74,75,75,77,66,122",
-                        "endOffsets": "324,1125,1202,1402,1503,1591,1984,2069,9249,9332,9418,9507,9580,9671,9746,9822,9898,10077,10144,10267"
-                    }
-                },
-                {
-                    "source": "/home/meti/.gradle/caches/8.11.1/transforms/685c323d0a800cd2199f8b9529c74d30/transformed/core-1.18.0/res/values-th/values-th.xml",
+                    "source": "C:\\Users\\User8768\\.gradle\\caches\\8.11.1\\transforms\\685c323d0a800cd2199f8b9529c74d30\\transformed\\core-1.18.0\\res\\values-th\\values-th.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9",
                         "startColumns": "4,4,4,4,4,4,4,4",
@@ -55,7 +38,24 @@
                     }
                 },
                 {
-                    "source": "/home/meti/.gradle/caches/8.11.1/transforms/ccfd111148d6232d2a04ac4b39edb2a2/transformed/material3/res/values-th/values-th.xml",
+                    "source": "C:\\Users\\User8768\\.gradle\\caches\\8.11.1\\transforms\\b718055fdeaa2f2ce4ff47b8cb11a952\\transformed\\ui\\res\\values-th\\values-th.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "107,215,301,378,475,576,664,749,834,920,1003,1089,1178,1251,1342,1417,1493,1569,1647,1714",
+                        "endColumns": "107,85,76,96,100,87,84,84,85,82,85,88,72,90,74,75,75,77,66,126",
+                        "endOffsets": "210,296,373,470,571,659,744,829,915,998,1084,1173,1246,1337,1412,1488,1564,1642,1709,1836"
+                    },
+                    "to": {
+                        "startLines": "3,11,12,14,15,16,20,21,88,89,90,91,92,93,94,95,96,98,99,100",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "221,1044,1130,1310,1407,1508,1904,1989,9168,9254,9337,9423,9512,9585,9676,9751,9827,10004,10082,10149",
+                        "endColumns": "107,85,76,96,100,87,84,84,85,82,85,88,72,90,74,75,75,77,66,122",
+                        "endOffsets": "324,1125,1202,1402,1503,1591,1984,2069,9249,9332,9418,9507,9580,9671,9746,9822,9898,10077,10144,10267"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\User8768\\.gradle\\caches\\8.11.1\\transforms\\ccfd111148d6232d2a04ac4b39edb2a2\\transformed\\material3\\res\\values-th\\values-th.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -72,20 +72,20 @@
                     }
                 },
                 {
-                    "source": "/home/meti/.gradle/caches/8.11.1/transforms/03f13af23ed1faf2e93bc3039b3089f8/transformed/browser-1.10.0/res/values-th/values-th.xml",
+                    "source": "C:\\Users\\User8768\\.gradle\\caches\\8.11.1\\transforms\\8bcffa1e0c98ef2a6d99d6cde510f32c\\transformed\\foundation\\res\\values-th\\values-th.xml",
                     "from": {
-                        "startLines": "2,3,4,5",
-                        "startColumns": "4,4,4,4",
-                        "startOffsets": "55,158,257,368",
-                        "endColumns": "102,98,110,97",
-                        "endOffsets": "153,252,363,461"
+                        "startLines": "2,3,4",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,171,268",
+                        "endColumns": "115,96,94",
+                        "endOffsets": "166,263,358"
                     },
                     "to": {
-                        "startLines": "13,17,18,19",
-                        "startColumns": "4,4,4,4",
-                        "startOffsets": "1207,1596,1695,1806",
-                        "endColumns": "102,98,110,97",
-                        "endOffsets": "1305,1690,1801,1899"
+                        "startLines": "2,101,102",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "105,10272,10369",
+                        "endColumns": "115,96,94",
+                        "endOffsets": "216,10364,10459"
                     }
                 }
             ]

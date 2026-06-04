@@ -13,11 +13,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -79,6 +83,7 @@ fun QuizScreen(
                         onPrevious = viewModel::previous,
                         onNext = viewModel::next,
                         onFinish = viewModel::finish,
+                        onExit = onDone,
                     )
                 }
             }
@@ -93,6 +98,7 @@ private fun QuizQuestionView(
     onPrevious: () -> Unit,
     onNext: () -> Unit,
     onFinish: () -> Unit,
+    onExit: () -> Unit,
 ) {
     val question = content.questions[content.current]
     val answered = content.isCurrentAnswered
@@ -112,12 +118,24 @@ private fun QuizQuestionView(
             color = Primary,
             trackColor = Outline,
         )
-        Text(
-            text = "Question ${content.current + 1} of ${content.total}",
-            style = MaterialTheme.typography.labelMedium,
-            color = Muted,
-            modifier = Modifier.padding(top = 8.dp),
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "Question ${content.current + 1} of ${content.total}",
+                style = MaterialTheme.typography.labelMedium,
+                color = Muted,
+            )
+            IconButton(onClick = onExit) {
+                Icon(
+                    imageVector = Icons.Filled.Close,
+                    contentDescription = "Exit quiz",
+                    tint = Muted,
+                )
+            }
+        }
 
         Card(
             modifier = Modifier

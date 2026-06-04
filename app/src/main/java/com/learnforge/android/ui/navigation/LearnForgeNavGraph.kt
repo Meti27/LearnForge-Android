@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -91,12 +92,16 @@ fun LearnForgeNavGraph() {
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
+    // rememberUpdatedState ensures the LaunchedEffect always reads the latest route,
+    // even if it fires in the same frame as a recomposition triggered by sessionStatus.
+    val currentRouteState by rememberUpdatedState(currentRoute)
 
     // React to OAuth deep-link completing: when the session becomes Authenticated
     // while the user is on the Auth screen, navigate to Home automatically.
     val sessionStatus by SupabaseProvider.client.auth.sessionStatus.collectAsStateWithLifecycle()
     LaunchedEffect(sessionStatus) {
-        if (sessionStatus is SessionStatus.Authenticated && currentRoute == Routes.AUTH) {
+        val route = currentRouteState ?: return@LaunchedEffect
+        if (sessionStatus is SessionStatus.Authenticated && route == Routes.AUTH) {
             navController.navigate(Routes.HOME) {
                 popUpTo(Routes.AUTH) { inclusive = true }
             }
@@ -273,5 +278,3 @@ private fun SplashScreen(
     }
 }
 
-@Composable
-private fun rememberCoroutineScope() = androidx.compose.runtime.rememberCoroutineScope()
