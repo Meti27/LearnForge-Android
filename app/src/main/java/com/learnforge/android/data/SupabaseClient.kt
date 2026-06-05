@@ -1,4 +1,4 @@
-package com.learnforge.android.data
+clapackage com.learnforge.android.data
 
 import com.learnforge.android.BuildConfig
 import io.github.jan.supabase.SupabaseClient
