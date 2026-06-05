@@ -11,6 +11,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -37,67 +38,73 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.learnforge.android.data.SupabaseProvider
+import com.learnforge.android.data.repository.GroupRepository
 import com.learnforge.android.data.repository.SessionRepository
 import com.learnforge.android.ui.screens.auth.AuthScreen
 import com.learnforge.android.ui.screens.auth.AuthViewModel
 import com.learnforge.android.ui.screens.detail.SessionDetailScreen
 import com.learnforge.android.ui.screens.detail.SessionDetailViewModel
+import com.learnforge.android.ui.screens.groups.GroupDetailScreen
+import com.learnforge.android.ui.screens.groups.GroupDetailViewModel
+import com.learnforge.android.ui.screens.groups.GroupsScreen
+import com.learnforge.android.ui.screens.groups.GroupsViewModel
 import com.learnforge.android.ui.screens.home.HomeScreen
 import com.learnforge.android.ui.screens.home.HomeViewModel
 import com.learnforge.android.ui.screens.quiz.QuizScreen
 import com.learnforge.android.ui.screens.quiz.QuizViewModel
 import com.learnforge.android.ui.screens.review.FlashcardReviewScreen
 import com.learnforge.android.ui.screens.review.FlashcardReviewViewModel
-import com.learnforge.android.data.SupabaseProvider
 import com.learnforge.android.ui.screens.stats.StatsScreen
 import com.learnforge.android.ui.screens.stats.StatsViewModel
 import com.learnforge.android.ui.theme.Background
-import io.github.jan.supabase.auth.auth
-import io.github.jan.supabase.auth.status.SessionStatus
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.learnforge.android.ui.theme.Muted
 import com.learnforge.android.ui.theme.OnBackground
 import com.learnforge.android.ui.theme.Outline
 import com.learnforge.android.ui.theme.Primary
 import com.learnforge.android.ui.theme.Surface
+import io.github.jan.supabase.auth.auth
+import io.github.jan.supabase.auth.status.SessionStatus
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-/** Route table. Detail/quiz/review carry a sessionId path argument. */
 object Routes {
     const val SPLASH = "splash"
     const val AUTH = "auth"
     const val HOME = "home"
     const val STATS = "stats"
+    const val GROUPS = "groups"
 
     const val DETAIL = "detail/{sessionId}"
     const val QUIZ = "quiz/{sessionId}"
     const val REVIEW = "review/{sessionId}"
+    const val GROUP_DETAIL = "group/{groupId}"
 
     fun detail(id: String) = "detail/$id"
     fun quiz(id: String) = "quiz/$id"
     fun review(id: String) = "review/$id"
+    fun groupDetail(id: String) = "group/$id"
 }
 
 private data class BottomTab(val route: String, val label: String, val icon: ImageVector)
 
 private val bottomTabs = listOf(
     BottomTab(Routes.HOME, "Home", Icons.Filled.MenuBook),
+    BottomTab(Routes.GROUPS, "Groups", Icons.Filled.Group),
     BottomTab(Routes.STATS, "Stats", Icons.Filled.BarChart),
 )
+
+private val bottomBarRoutes = bottomTabs.map { it.route }.toSet()
 
 @Composable
 fun LearnForgeNavGraph() {
     val navController = rememberNavController()
-    // One repository instance, passed down manually (no Hilt).
-    val repository = remember { SessionRepository() }
+    val sessionRepo = remember { SessionRepository() }
+    val groupRepo = remember { GroupRepository() }
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
-    // rememberUpdatedState ensures the LaunchedEffect always reads the latest route,
-    // even if it fires in the same frame as a recomposition triggered by sessionStatus.
     val currentRouteState by rememberUpdatedState(currentRoute)
 
-    // React to OAuth deep-link completing: when the session becomes Authenticated
-    // while the user is on the Auth screen, navigate to Home automatically.
     val sessionStatus by SupabaseProvider.client.auth.sessionStatus.collectAsStateWithLifecycle()
     LaunchedEffect(sessionStatus) {
         val route = currentRouteState ?: return@LaunchedEffect
@@ -107,7 +114,8 @@ fun LearnForgeNavGraph() {
             }
         }
     }
-    val showBottomBar = currentRoute == Routes.HOME || currentRoute == Routes.STATS
+
+    val showBottomBar = currentRoute in bottomBarRoutes
 
     Scaffold(
         containerColor = Background,
@@ -148,7 +156,7 @@ fun LearnForgeNavGraph() {
         ) {
             composable(Routes.SPLASH) {
                 SplashScreen(
-                    repository = repository,
+                    repository = sessionRepo,
                     onAuthenticated = {
                         navController.navigate(Routes.HOME) {
                             popUpTo(Routes.SPLASH) { inclusive = true }
@@ -163,7 +171,7 @@ fun LearnForgeNavGraph() {
             }
 
             composable(Routes.AUTH) {
-                val vm: AuthViewModel = viewModel(factory = factory { AuthViewModel(repository) })
+                val vm: AuthViewModel = viewModel(factory = factory { AuthViewModel(sessionRepo) })
                 AuthScreen(
                     viewModel = vm,
                     onAuthenticated = {
@@ -175,7 +183,7 @@ fun LearnForgeNavGraph() {
             }
 
             composable(Routes.HOME) {
-                val vm: HomeViewModel = viewModel(factory = factory { HomeViewModel(repository) })
+                val vm: HomeViewModel = viewModel(factory = factory { HomeViewModel(sessionRepo) })
                 HomeScreen(
                     viewModel = vm,
                     onSessionClick = { id -> navController.navigate(Routes.detail(id)) },
@@ -188,13 +196,36 @@ fun LearnForgeNavGraph() {
             }
 
             composable(Routes.STATS) {
-                val vm: StatsViewModel = viewModel(factory = factory { StatsViewModel(repository) })
+                val vm: StatsViewModel = viewModel(factory = factory { StatsViewModel(sessionRepo) })
                 StatsScreen(viewModel = vm)
+            }
+
+            composable(Routes.GROUPS) {
+                val vm: GroupsViewModel = viewModel(factory = factory { GroupsViewModel(groupRepo) })
+                GroupsScreen(
+                    viewModel = vm,
+                    onGroupClick = { id -> navController.navigate(Routes.groupDetail(id)) },
+                )
+            }
+
+            composable(
+                route = Routes.GROUP_DETAIL,
+                arguments = listOf(navArgument("groupId") { type = NavType.StringType }),
+            ) { entry ->
+                val groupId = entry.arguments?.getString("groupId").orEmpty()
+                val vm: GroupDetailViewModel = viewModel(
+                    factory = factory { GroupDetailViewModel(groupRepo, sessionRepo, groupId) },
+                )
+                GroupDetailScreen(
+                    viewModel = vm,
+                    onBack = { navController.popBackStack() },
+                    onSessionClick = { id -> navController.navigate(Routes.detail(id)) },
+                )
             }
 
             sessionComposable(Routes.DETAIL) { id ->
                 val vm: SessionDetailViewModel =
-                    viewModel(factory = factory { SessionDetailViewModel(repository, id) })
+                    viewModel(factory = factory { SessionDetailViewModel(sessionRepo, id) })
                 SessionDetailScreen(
                     viewModel = vm,
                     onBack = { navController.popBackStack() },
@@ -205,20 +236,19 @@ fun LearnForgeNavGraph() {
 
             sessionComposable(Routes.QUIZ) { id ->
                 val vm: QuizViewModel =
-                    viewModel(factory = factory { QuizViewModel(repository, id) })
+                    viewModel(factory = factory { QuizViewModel(sessionRepo, id) })
                 QuizScreen(viewModel = vm, onDone = { navController.popBackStack() })
             }
 
             sessionComposable(Routes.REVIEW) { id ->
                 val vm: FlashcardReviewViewModel =
-                    viewModel(factory = factory { FlashcardReviewViewModel(repository, id) })
+                    viewModel(factory = factory { FlashcardReviewViewModel(sessionRepo, id) })
                 FlashcardReviewScreen(viewModel = vm, onDone = { navController.popBackStack() })
             }
         }
     }
 }
 
-/** Registers a destination that requires a non-null sessionId path argument. */
 private fun NavGraphBuilder.sessionComposable(
     route: String,
     content: @Composable (sessionId: String) -> Unit,
@@ -231,7 +261,6 @@ private fun NavGraphBuilder.sessionComposable(
     }
 }
 
-/** Tiny helper for the manual-DI ViewModel factories. */
 private inline fun <reified VM : androidx.lifecycle.ViewModel> factory(
     crossinline create: () -> VM,
 ) = viewModelFactory { initializer { create() } }
@@ -277,4 +306,3 @@ private fun SplashScreen(
         }
     }
 }
-

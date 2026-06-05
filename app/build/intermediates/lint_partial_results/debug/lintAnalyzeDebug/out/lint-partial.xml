@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.9.1" type="partial_results">
+    <map id="UnsafeIntentLaunch">
+            <map id="unprotected">
+                <entry
+                    name="com.learnforge.android.MainActivity"
+                    boolean="true"/>
+            </map>
+    </map>
+    <map id="UnusedResources">
+        <location id="R.color.lf_primary"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="3"
+            column="12"
+            startOffset="71"
+            endLine="3"
+            endColumn="29"
+            endOffset="88"/>
+        <entry
+            name="model"
+            string="color[ic_launcher_background(U),lf_background(U),lf_primary(D)],drawable[ic_launcher_foreground(U)],mipmap[ic_launcher(U),ic_launcher_round(U)],string[app_name(U)],style[Theme_LearnForge(U)];4^0^3,5^0^3,7^1;;;"/>
+    </map>
+
+</incidents>

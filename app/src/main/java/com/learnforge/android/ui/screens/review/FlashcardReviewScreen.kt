@@ -1,5 +1,6 @@
 package com.learnforge.android.ui.screens.review
 
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -22,13 +24,20 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.learnforge.android.data.BeatMode
+import com.learnforge.android.data.BinauralBeatsPlayer
 import com.learnforge.android.ui.UiState
 import com.learnforge.android.ui.components.FlashCard
 import com.learnforge.android.ui.theme.Background
@@ -41,13 +50,14 @@ import com.learnforge.android.ui.theme.Secondary
 import com.learnforge.android.ui.theme.Success
 import com.learnforge.android.ui.theme.Warning
 
-// The four SRS ratings, in display order, with their colors.
 private val ratings = listOf(
     "again" to Error,
     "hard" to Warning,
     "good" to Success,
     "easy" to Secondary,
 )
+private const val PREFS_NAME = "lf_prefs"
+private const val KEY_BINAURAL = "binaural_enabled"
 
 @Composable
 fun FlashcardReviewScreen(
@@ -55,6 +65,28 @@ fun FlashcardReviewScreen(
     onDone: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    var beatsOn by rememberSaveable {
+        mutableStateOf(
+            context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .getBoolean(KEY_BINAURAL, false)
+        )
+    }
+
+    // Play/stop beats whenever the toggle or the active-study state changes.
+    val isStudying = (uiState as? UiState.Success)?.data?.finished == false
+    DisposableEffect(beatsOn, isStudying) {
+        if (beatsOn && isStudying) BinauralBeatsPlayer.play(BeatMode.BETA)
+        else BinauralBeatsPlayer.stop()
+        onDispose { BinauralBeatsPlayer.stop() }
+    }
+
+    val onBeatsToggle: () -> Unit = {
+        beatsOn = !beatsOn
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit().putBoolean(KEY_BINAURAL, beatsOn).apply()
+    }
 
     Box(modifier = Modifier.fillMaxSize().background(Background)) {
         when (val s = uiState) {
@@ -73,7 +105,14 @@ fun FlashcardReviewScreen(
                 if (content.finished) {
                     SummaryView(content, onDone)
                 } else {
-                    ReviewView(content, onFlip = viewModel::flip, onRate = viewModel::rate, onExit = onDone)
+                    ReviewView(
+                        content = content,
+                        beatsOn = beatsOn,
+                        onBeatsToggle = onBeatsToggle,
+                        onFlip = viewModel::flip,
+                        onRate = viewModel::rate,
+                        onExit = onDone,
+                    )
                 }
             }
         }
@@ -83,6 +122,8 @@ fun FlashcardReviewScreen(
 @Composable
 private fun ReviewView(
     content: ReviewContent,
+    beatsOn: Boolean,
+    onBeatsToggle: () -> Unit,
     onFlip: () -> Unit,
     onRate: (String) -> Unit,
     onExit: () -> Unit,
@@ -112,12 +153,21 @@ private fun ReviewView(
                 style = MaterialTheme.typography.labelMedium,
                 color = Muted,
             )
-            IconButton(onClick = onExit) {
-                Icon(
-                    imageVector = Icons.Filled.Close,
-                    contentDescription = "Exit review",
-                    tint = Muted,
-                )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onBeatsToggle) {
+                    Icon(
+                        imageVector = Icons.Filled.Headphones,
+                        contentDescription = if (beatsOn) "Disable 17 Hz binaural beats" else "Enable 17 Hz binaural beats",
+                        tint = if (beatsOn) Primary else Muted,
+                    )
+                }
+                IconButton(onClick = onExit) {
+                    Icon(
+                        imageVector = Icons.Filled.Close,
+                        contentDescription = "Exit review",
+                        tint = Muted,
+                    )
+                }
             }
         }
 

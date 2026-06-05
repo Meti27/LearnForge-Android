@@ -4,7 +4,7 @@
             "outputFile": "com.learnforge.android.app-mergeDebugResources-41:/values-v30/values-v30.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\User8768\\.gradle\\caches\\8.11.1\\transforms\\ccfd111148d6232d2a04ac4b39edb2a2\\transformed\\material3\\res\\values-v30\\values-v30.xml",
+                    "source": "/home/meti/.gradle/caches/8.11.1/transforms/ccfd111148d6232d2a04ac4b39edb2a2/transformed/material3/res/values-v30/values-v30.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

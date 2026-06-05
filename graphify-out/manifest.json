@@ -1,0 +1,167 @@
+{
+  "/home/meti/AndroidStudioProjects/LearnForge/settings.gradle.kts": {
+    "mtime": 1780509036.1734545,
+    "ast_hash": "b7228b3f2cab2efa3e25da4182b38ab8",
+    "semantic_hash": "b7228b3f2cab2efa3e25da4182b38ab8"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/gradlew": {
+    "mtime": 1780509144.150835,
+    "ast_hash": "a5e9cbf7fb6a210c33aca2d6d99d8d03",
+    "semantic_hash": "a5e9cbf7fb6a210c33aca2d6d99d8d03"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/build.gradle.kts": {
+    "mtime": 1780511909.1977713,
+    "ast_hash": "5ac3c081b38213238c8ffba3e1142d73",
+    "semantic_hash": "5ac3c081b38213238c8ffba3e1142d73"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/build.gradle.kts": {
+    "mtime": 1780512389.7180927,
+    "ast_hash": "75790c19572673fbacca8852029808fd",
+    "semantic_hash": "75790c19572673fbacca8852029808fd"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/LearnForgeApp.kt": {
+    "mtime": 1780509276.5106614,
+    "ast_hash": "9c98771d9da667fa289892d8cf87dbaa",
+    "semantic_hash": "9c98771d9da667fa289892d8cf87dbaa"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/MainActivity.kt": {
+    "mtime": 1780682493.937802,
+    "ast_hash": "7b0a5eebbc2cac49ca3c573d199938aa",
+    "semantic_hash": "7b0a5eebbc2cac49ca3c573d199938aa"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/UiState.kt": {
+    "mtime": 1780509274.4585402,
+    "ast_hash": "68bfea8f7f118f82baf63939a7e3898d",
+    "semantic_hash": "68bfea8f7f118f82baf63939a7e3898d"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/theme/Color.kt": {
+    "mtime": 1780509144.707868,
+    "ast_hash": "4c9e26bc51ab351082373a6c882b949a",
+    "semantic_hash": "4c9e26bc51ab351082373a6c882b949a"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/theme/Type.kt": {
+    "mtime": 1780509144.7498705,
+    "ast_hash": "d6faa2dc61a66def47f38fb6ba9072b9",
+    "semantic_hash": "d6faa2dc61a66def47f38fb6ba9072b9"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/theme/Theme.kt": {
+    "mtime": 1780509144.8048737,
+    "ast_hash": "c6951126e7d10556b95173e108d5f64f",
+    "semantic_hash": "c6951126e7d10556b95173e108d5f64f"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt": {
+    "mtime": 1780682493.937802,
+    "ast_hash": "648435e643a26c34a44d6ffc4f9f6947",
+    "semantic_hash": "648435e643a26c34a44d6ffc4f9f6947"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/components/SessionCard.kt": {
+    "mtime": 1780509387.7072392,
+    "ast_hash": "4fb7ab538174b4ac063d83f20fbbab5a",
+    "semantic_hash": "4fb7ab538174b4ac063d83f20fbbab5a"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/components/StatCard.kt": {
+    "mtime": 1780509393.570586,
+    "ast_hash": "297567269f84f3f553f875fba4d286f7",
+    "semantic_hash": "297567269f84f3f553f875fba4d286f7"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/components/QuizOption.kt": {
+    "mtime": 1780509416.9459689,
+    "ast_hash": "7480929c6c7cf2c1b32d7ee4a0e655e3",
+    "semantic_hash": "7480929c6c7cf2c1b32d7ee4a0e655e3"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/components/FlashCard.kt": {
+    "mtime": 1780682493.937802,
+    "ast_hash": "735f40d654da4e4d0783b2f35af41347",
+    "semantic_hash": "735f40d654da4e4d0783b2f35af41347"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt": {
+    "mtime": 1780513965.1999629,
+    "ast_hash": "f0847794c462c940df63e58e2531bc58",
+    "semantic_hash": "f0847794c462c940df63e58e2531bc58"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/screens/auth/AuthScreen.kt": {
+    "mtime": 1780513981.403922,
+    "ast_hash": "179e36d4818eb5d1261343d896b8d72e",
+    "semantic_hash": "179e36d4818eb5d1261343d896b8d72e"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt": {
+    "mtime": 1780509524.350324,
+    "ast_hash": "03bfba5074a67bf77911822723021d4e",
+    "semantic_hash": "03bfba5074a67bf77911822723021d4e"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/screens/home/HomeScreen.kt": {
+    "mtime": 1780509551.2509158,
+    "ast_hash": "1e3594fe1403e50cd66d4b635976b110",
+    "semantic_hash": "1e3594fe1403e50cd66d4b635976b110"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailViewModel.kt": {
+    "mtime": 1780509560.078438,
+    "ast_hash": "250bf3ceae5d1840cfb29018ccd8a6ea",
+    "semantic_hash": "250bf3ceae5d1840cfb29018ccd8a6ea"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt": {
+    "mtime": 1780509590.4212337,
+    "ast_hash": "4b5c44cd15ed76d66f73a05033de7caa",
+    "semantic_hash": "4b5c44cd15ed76d66f73a05033de7caa"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt": {
+    "mtime": 1780509612.1135175,
+    "ast_hash": "edabaaa23fd4ed24e7c3f59653fca239",
+    "semantic_hash": "edabaaa23fd4ed24e7c3f59653fca239"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt": {
+    "mtime": 1780682493.9388022,
+    "ast_hash": "1b68049c55a12199f5315b725e29b192",
+    "semantic_hash": "1b68049c55a12199f5315b725e29b192"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt": {
+    "mtime": 1780509672.110068,
+    "ast_hash": "2b4845d72164ebc4c99d336d9c6a48fe",
+    "semantic_hash": "2b4845d72164ebc4c99d336d9c6a48fe"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt": {
+    "mtime": 1780682493.9388022,
+    "ast_hash": "0e3fa631af55cbc388cdc06851e4ff00",
+    "semantic_hash": "0e3fa631af55cbc388cdc06851e4ff00"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt": {
+    "mtime": 1780509745.744426,
+    "ast_hash": "85504614127ec8e24a293bf8afcb1a7b",
+    "semantic_hash": "85504614127ec8e24a293bf8afcb1a7b"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt": {
+    "mtime": 1780509805.3809555,
+    "ast_hash": "f6fbc9ce90d295bf08ddb014867fd4c0",
+    "semantic_hash": "f6fbc9ce90d295bf08ddb014867fd4c0"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/data/SupabaseClient.kt": {
+    "mtime": 1780682503.0081565,
+    "ast_hash": "185bfa7e58cc0b86bdb444284deba2de",
+    "semantic_hash": "185bfa7e58cc0b86bdb444284deba2de"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/data/models/Session.kt": {
+    "mtime": 1780509173.394564,
+    "ast_hash": "e3909354a2a64175a5945df6916ec252",
+    "semantic_hash": "e3909354a2a64175a5945df6916ec252"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt": {
+    "mtime": 1780513958.7729788,
+    "ast_hash": "cbb4650ab5dd74db0b6391ee0e9af455",
+    "semantic_hash": "cbb4650ab5dd74db0b6391ee0e9af455"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/.claude/settings.local.json": {
+    "mtime": 1780683770.5882986,
+    "ast_hash": "4bce59219623089c446ecfae0f91f298",
+    "semantic_hash": "4bce59219623089c446ecfae0f91f298"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/README.md": {
+    "mtime": 1780509825.7871633,
+    "ast_hash": "2a63e102c96021c7a477cfb04a9dc2bb",
+    "semantic_hash": "2a63e102c96021c7a477cfb04a9dc2bb"
+  },
+  "/home/meti/AndroidStudioProjects/LearnForge/CLAUDE.md": {
+    "mtime": 1780682493.5307417,
+    "ast_hash": "f396af92db4746edd37869c2ffcb4c62",
+    "semantic_hash": "f396af92db4746edd37869c2ffcb4c62"
+  }
+}

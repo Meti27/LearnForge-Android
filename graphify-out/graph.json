@@ -1,0 +1,4336 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {
+    "hyperedges": [
+      {
+        "id": "hyperedge_auth_flow",
+        "label": "Google OAuth Flow: MainActivity handles deeplink -> SupabaseProvider processes auth -> NavGraph observes sessionStatus and routes to Home",
+        "nodes": [
+          "mainactivity_mainactivity_handleoauthdeeplink",
+          "data_supabaseclient_supabaseprovider",
+          "navigation_learnforgenavgraph_learnforgenavgraph",
+          "concept_google_oauth_deeplink"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "CLAUDE.md"
+      },
+      {
+        "id": "hyperedge_session_data_layer",
+        "label": "Session data layer: SupabaseProvider client -> SessionRepository queries -> Session/sub-models decoded via kotlinx.serialization",
+        "nodes": [
+          "data_supabaseclient_supabaseprovider",
+          "repository_sessionrepository_sessionrepository",
+          "models_session_session"
+        ],
+        "relation": "form",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt"
+      },
+      {
+        "id": "hyperedge_manual_di_nav",
+        "label": "Manual DI: LearnForgeNavGraph instantiates one SessionRepository and passes it to all ViewModels via factory lambdas",
+        "nodes": [
+          "navigation_learnforgenavgraph_learnforgenavgraph",
+          "repository_sessionrepository_sessionrepository",
+          "concept_manual_di_pattern"
+        ],
+        "relation": "implement",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt"
+      },
+      {
+        "id": "hyperedge_mvvm_screens",
+        "label": "MVVM Screen Trio: ViewModel + Screen + Repository pattern used across all feature screens",
+        "nodes": [
+          "concept_mvvm_pattern",
+          "concept_uistate_sealed",
+          "home_homeviewmodel_homeviewmodel",
+          "home_homescreen_homescreen",
+          "quiz_quizviewmodel_quizviewmodel",
+          "quiz_quizscreen_quizscreen",
+          "review_flashcardreviewviewmodel_flashcardreviewviewmodel",
+          "review_flashcardreviewscreen_flashcardreviewscreen",
+          "stats_statsviewmodel_statsviewmodel",
+          "stats_statsscreen_statsscreen"
+        ],
+        "relation": "implement",
+        "confidence": "EXTRACTED",
+        "confidence_score": 0.95,
+        "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt"
+      },
+      {
+        "id": "hyperedge_design_system",
+        "label": "Design System: Color palette + Typography + Theme applied across all UI components",
+        "nodes": [
+          "theme_color_palette",
+          "theme_type_typography",
+          "theme_theme_learnforgecolorscheme",
+          "theme_theme_learnforgeshapes",
+          "theme_theme_learnforgetheme"
+        ],
+        "relation": "form",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Theme.kt"
+      },
+      {
+        "id": "hyperedge_study_flow",
+        "label": "Study Flow: SessionDetailScreen routes to QuizScreen and FlashcardReviewScreen as primary study modes",
+        "nodes": [
+          "detail_sessiondetailscreen_sessiondetailscreen",
+          "quiz_quizscreen_quizscreen",
+          "review_flashcardreviewscreen_flashcardreviewscreen"
+        ],
+        "relation": "participate_in",
+        "confidence": "INFERRED",
+        "confidence_score": 0.95,
+        "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "label": "settings.gradle.kts",
+      "file_type": "code",
+      "source_file": "settings.gradle.kts",
+      "source_location": "L1",
+      "id": "settings_gradle_kts",
+      "community": 16,
+      "norm_label": "settings.gradle.kts"
+    },
+    {
+      "label": "build.gradle.kts",
+      "file_type": "code",
+      "source_file": "build.gradle.kts",
+      "source_location": "L1",
+      "id": "build_gradle_kts",
+      "community": 17,
+      "norm_label": "build.gradle.kts"
+    },
+    {
+      "label": "build.gradle.kts",
+      "file_type": "code",
+      "source_file": "app/build.gradle.kts",
+      "source_location": "L1",
+      "id": "app_build_gradle_kts",
+      "community": 18,
+      "norm_label": "build.gradle.kts"
+    },
+    {
+      "label": "LearnForgeApp.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/LearnForgeApp.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_learnforgeapp_kt",
+      "community": 13,
+      "norm_label": "learnforgeapp.kt"
+    },
+    {
+      "label": "LearnForgeApp",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/LearnForgeApp.kt",
+      "source_location": "L6",
+      "id": "android_learnforgeapp_learnforgeapp",
+      "community": 13,
+      "norm_label": "learnforgeapp"
+    },
+    {
+      "label": ".onCreate()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/LearnForgeApp.kt",
+      "source_location": "L7",
+      "id": "android_learnforgeapp_learnforgeapp_oncreate",
+      "community": 13,
+      "norm_label": ".oncreate()"
+    },
+    {
+      "label": "MainActivity.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_mainactivity_kt",
+      "community": 5,
+      "norm_label": "mainactivity.kt"
+    },
+    {
+      "label": "MainActivity",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "L18",
+      "id": "android_mainactivity_mainactivity",
+      "community": 5,
+      "norm_label": "mainactivity"
+    },
+    {
+      "label": ".onCreate()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "L20",
+      "id": "android_mainactivity_mainactivity_oncreate",
+      "community": 5,
+      "norm_label": ".oncreate()"
+    },
+    {
+      "label": ".onNewIntent()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "L36",
+      "id": "android_mainactivity_mainactivity_onnewintent",
+      "community": 5,
+      "norm_label": ".onnewintent()"
+    },
+    {
+      "label": ".handleOAuthDeeplink()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "L42",
+      "id": "android_mainactivity_mainactivity_handleoauthdeeplink",
+      "community": 5,
+      "norm_label": ".handleoauthdeeplink()"
+    },
+    {
+      "label": "UiState.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/UiState.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_uistate_kt",
+      "community": 11,
+      "norm_label": "uistate.kt"
+    },
+    {
+      "label": "UiState",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/UiState.kt",
+      "source_location": "L7",
+      "id": "ui_uistate_uistate",
+      "community": 11,
+      "norm_label": "uistate"
+    },
+    {
+      "label": "Loading",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/UiState.kt",
+      "source_location": "L8",
+      "id": "ui_uistate_loading",
+      "community": 11,
+      "norm_label": "loading"
+    },
+    {
+      "label": "Success",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/UiState.kt",
+      "source_location": "L9",
+      "id": "ui_uistate_success",
+      "community": 11,
+      "norm_label": "success"
+    },
+    {
+      "label": "Error",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/UiState.kt",
+      "source_location": "L10",
+      "id": "ui_uistate_error",
+      "community": 11,
+      "norm_label": "error"
+    },
+    {
+      "label": "Color.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Color.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_theme_color_kt",
+      "community": 19,
+      "norm_label": "color.kt"
+    },
+    {
+      "label": "Type.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Type.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_theme_type_kt",
+      "community": 20,
+      "norm_label": "type.kt"
+    },
+    {
+      "label": "Theme.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Theme.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_theme_theme_kt",
+      "community": 5,
+      "norm_label": "theme.kt"
+    },
+    {
+      "label": "LearnForgeTheme()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Theme.kt",
+      "source_location": "L42",
+      "id": "theme_theme_learnforgetheme",
+      "community": 5,
+      "norm_label": "learnforgetheme()"
+    },
+    {
+      "label": "LearnForgeNavGraph.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_navigation_learnforgenavgraph_kt",
+      "community": 1,
+      "norm_label": "learnforgenavgraph.kt"
+    },
+    {
+      "label": "Routes",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L65",
+      "id": "navigation_learnforgenavgraph_routes",
+      "community": 1,
+      "norm_label": "routes"
+    },
+    {
+      "label": ".detail()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L75",
+      "id": "navigation_learnforgenavgraph_routes_detail",
+      "community": 1,
+      "norm_label": ".detail()"
+    },
+    {
+      "label": ".quiz()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L76",
+      "id": "navigation_learnforgenavgraph_routes_quiz",
+      "community": 1,
+      "norm_label": ".quiz()"
+    },
+    {
+      "label": ".review()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L77",
+      "id": "navigation_learnforgenavgraph_routes_review",
+      "community": 1,
+      "norm_label": ".review()"
+    },
+    {
+      "label": "BottomTab",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L80",
+      "id": "navigation_learnforgenavgraph_bottomtab",
+      "community": 1,
+      "norm_label": "bottomtab"
+    },
+    {
+      "label": "LearnForgeNavGraph()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L87",
+      "id": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "community": 1,
+      "norm_label": "learnforgenavgraph()"
+    },
+    {
+      "label": "sessionComposable()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L222",
+      "id": "navigation_learnforgenavgraph_sessioncomposable",
+      "community": 1,
+      "norm_label": "sessioncomposable()"
+    },
+    {
+      "label": "factory()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L235",
+      "id": "navigation_learnforgenavgraph_factory",
+      "community": 1,
+      "norm_label": "factory()"
+    },
+    {
+      "label": "SplashScreen()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L239",
+      "id": "navigation_learnforgenavgraph_splashscreen",
+      "community": 1,
+      "norm_label": "splashscreen()"
+    },
+    {
+      "label": "SessionCard.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/SessionCard.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_components_sessioncard_kt",
+      "community": 3,
+      "norm_label": "sessioncard.kt"
+    },
+    {
+      "label": "formatTimestamp()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/SessionCard.kt",
+      "source_location": "L37",
+      "id": "components_sessioncard_formattimestamp",
+      "community": 3,
+      "norm_label": "formattimestamp()"
+    },
+    {
+      "label": "SessionCard()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/SessionCard.kt",
+      "source_location": "L39",
+      "id": "components_sessioncard_sessioncard",
+      "community": 3,
+      "norm_label": "sessioncard()"
+    },
+    {
+      "label": "CountBadge()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/SessionCard.kt",
+      "source_location": "L91",
+      "id": "components_sessioncard_countbadge",
+      "community": 3,
+      "norm_label": "countbadge()"
+    },
+    {
+      "label": "StatCard.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/StatCard.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_components_statcard_kt",
+      "community": 8,
+      "norm_label": "statcard.kt"
+    },
+    {
+      "label": "StatCard()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/StatCard.kt",
+      "source_location": "L23",
+      "id": "components_statcard_statcard",
+      "community": 8,
+      "norm_label": "statcard()"
+    },
+    {
+      "label": "QuizOption.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/QuizOption.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_components_quizoption_kt",
+      "community": 6,
+      "norm_label": "quizoption.kt"
+    },
+    {
+      "label": "QuizOptionState",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/QuizOption.kt",
+      "source_location": "L31",
+      "id": "components_quizoption_quizoptionstate",
+      "community": 6,
+      "norm_label": "quizoptionstate"
+    },
+    {
+      "label": "QuizOption()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/QuizOption.kt",
+      "source_location": "L33",
+      "id": "components_quizoption_quizoption",
+      "community": 6,
+      "norm_label": "quizoption()"
+    },
+    {
+      "label": "FlashCard.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/FlashCard.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_components_flashcard_kt",
+      "community": 2,
+      "norm_label": "flashcard.kt"
+    },
+    {
+      "label": "FlashCard()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/FlashCard.kt",
+      "source_location": "L35",
+      "id": "components_flashcard_flashcard",
+      "community": 2,
+      "norm_label": "flashcard()"
+    },
+    {
+      "label": "FaceContent()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/FlashCard.kt",
+      "source_location": "L80",
+      "id": "components_flashcard_facecontent",
+      "community": 2,
+      "norm_label": "facecontent()"
+    },
+    {
+      "label": "AuthViewModel.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_screens_auth_authviewmodel_kt",
+      "community": 4,
+      "norm_label": "authviewmodel.kt"
+    },
+    {
+      "label": "AuthMode",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L12",
+      "id": "auth_authviewmodel_authmode",
+      "community": 4,
+      "norm_label": "authmode"
+    },
+    {
+      "label": "AuthState",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L14",
+      "id": "auth_authviewmodel_authstate",
+      "community": 4,
+      "norm_label": "authstate"
+    },
+    {
+      "label": "AuthViewModel",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L25",
+      "id": "auth_authviewmodel_authviewmodel",
+      "community": 4,
+      "norm_label": "authviewmodel"
+    },
+    {
+      "label": ".onEmailChange()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L32",
+      "id": "auth_authviewmodel_authviewmodel_onemailchange",
+      "community": 4,
+      "norm_label": ".onemailchange()"
+    },
+    {
+      "label": ".onPasswordChange()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L33",
+      "id": "auth_authviewmodel_authviewmodel_onpasswordchange",
+      "community": 4,
+      "norm_label": ".onpasswordchange()"
+    },
+    {
+      "label": ".onConfirmChange()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L34",
+      "id": "auth_authviewmodel_authviewmodel_onconfirmchange",
+      "community": 4,
+      "norm_label": ".onconfirmchange()"
+    },
+    {
+      "label": ".signInWithGoogle()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L36",
+      "id": "auth_authviewmodel_authviewmodel_signinwithgoogle",
+      "community": 4,
+      "norm_label": ".signinwithgoogle()"
+    },
+    {
+      "label": ".toggleMode()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L50",
+      "id": "auth_authviewmodel_authviewmodel_togglemode",
+      "community": 4,
+      "norm_label": ".togglemode()"
+    },
+    {
+      "label": ".submit()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L59",
+      "id": "auth_authviewmodel_authviewmodel_submit",
+      "community": 4,
+      "norm_label": ".submit()"
+    },
+    {
+      "label": ".validate()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L97",
+      "id": "auth_authviewmodel_authviewmodel_validate",
+      "community": 4,
+      "norm_label": ".validate()"
+    },
+    {
+      "label": "AuthScreen.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthScreen.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_screens_auth_authscreen_kt",
+      "community": 4,
+      "norm_label": "authscreen.kt"
+    },
+    {
+      "label": "AuthScreen()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthScreen.kt",
+      "source_location": "L49",
+      "id": "auth_authscreen_authscreen",
+      "community": 4,
+      "norm_label": "authscreen()"
+    },
+    {
+      "label": "AuthField()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthScreen.kt",
+      "source_location": "L220",
+      "id": "auth_authscreen_authfield",
+      "community": 4,
+      "norm_label": "authfield()"
+    },
+    {
+      "label": "HomeViewModel.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_screens_home_homeviewmodel_kt",
+      "community": 3,
+      "norm_label": "homeviewmodel.kt"
+    },
+    {
+      "label": "HomeViewModel",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt",
+      "source_location": "L13",
+      "id": "home_homeviewmodel_homeviewmodel",
+      "community": 3,
+      "norm_label": "homeviewmodel"
+    },
+    {
+      "label": ".onQueryChange()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt",
+      "source_location": "L30",
+      "id": "home_homeviewmodel_homeviewmodel_onquerychange",
+      "community": 3,
+      "norm_label": ".onquerychange()"
+    },
+    {
+      "label": ".load()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt",
+      "source_location": "L34",
+      "id": "home_homeviewmodel_homeviewmodel_load",
+      "community": 3,
+      "norm_label": ".load()"
+    },
+    {
+      "label": ".refresh()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt",
+      "source_location": "L43",
+      "id": "home_homeviewmodel_homeviewmodel_refresh",
+      "community": 3,
+      "norm_label": ".refresh()"
+    },
+    {
+      "label": ".filter()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt",
+      "source_location": "L59",
+      "id": "home_homeviewmodel_homeviewmodel_filter",
+      "community": 0,
+      "norm_label": ".filter()"
+    },
+    {
+      "label": ".signOut()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt",
+      "source_location": "L67",
+      "id": "home_homeviewmodel_homeviewmodel_signout",
+      "community": 3,
+      "norm_label": ".signout()"
+    },
+    {
+      "label": "HomeScreen.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeScreen.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_screens_home_homescreen_kt",
+      "community": 3,
+      "norm_label": "homescreen.kt"
+    },
+    {
+      "label": "HomeScreen()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeScreen.kt",
+      "source_location": "L45",
+      "id": "home_homescreen_homescreen",
+      "community": 3,
+      "norm_label": "homescreen()"
+    },
+    {
+      "label": "CenterBox()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeScreen.kt",
+      "source_location": "L140",
+      "id": "home_homescreen_centerbox",
+      "community": 3,
+      "norm_label": "centerbox()"
+    },
+    {
+      "label": "EmptyState()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeScreen.kt",
+      "source_location": "L150",
+      "id": "home_homescreen_emptystate",
+      "community": 3,
+      "norm_label": "emptystate()"
+    },
+    {
+      "label": "SessionDetailViewModel.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailViewModel.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_screens_detail_sessiondetailviewmodel_kt",
+      "community": 9,
+      "norm_label": "sessiondetailviewmodel.kt"
+    },
+    {
+      "label": "SessionDetailViewModel",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailViewModel.kt",
+      "source_location": "L13",
+      "id": "detail_sessiondetailviewmodel_sessiondetailviewmodel",
+      "community": 9,
+      "norm_label": "sessiondetailviewmodel"
+    },
+    {
+      "label": ".load()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailViewModel.kt",
+      "source_location": "L25",
+      "id": "detail_sessiondetailviewmodel_sessiondetailviewmodel_load",
+      "community": 9,
+      "norm_label": ".load()"
+    },
+    {
+      "label": "SessionDetailScreen.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_screens_detail_sessiondetailscreen_kt",
+      "community": 9,
+      "norm_label": "sessiondetailscreen.kt"
+    },
+    {
+      "label": "SessionDetailScreen()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt",
+      "source_location": "L52",
+      "id": "detail_sessiondetailscreen_sessiondetailscreen",
+      "community": 9,
+      "norm_label": "sessiondetailscreen()"
+    },
+    {
+      "label": "DetailContent()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt",
+      "source_location": "L89",
+      "id": "detail_sessiondetailscreen_detailcontent",
+      "community": 9,
+      "norm_label": "detailcontent()"
+    },
+    {
+      "label": "ActionButton()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt",
+      "source_location": "L186",
+      "id": "detail_sessiondetailscreen_actionbutton",
+      "community": 9,
+      "norm_label": "actionbutton()"
+    },
+    {
+      "label": "Center()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt",
+      "source_location": "L210",
+      "id": "detail_sessiondetailscreen_center",
+      "community": 9,
+      "norm_label": "center()"
+    },
+    {
+      "label": "QuizViewModel.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_screens_quiz_quizviewmodel_kt",
+      "community": 7,
+      "norm_label": "quizviewmodel.kt"
+    },
+    {
+      "label": "QuizContent",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L16",
+      "id": "quiz_quizviewmodel_quizcontent",
+      "community": 7,
+      "norm_label": "quizcontent"
+    },
+    {
+      "label": "QuizViewModel",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L30",
+      "id": "quiz_quizviewmodel_quizviewmodel",
+      "community": 7,
+      "norm_label": "quizviewmodel"
+    },
+    {
+      "label": ".load()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L42",
+      "id": "quiz_quizviewmodel_quizviewmodel_load",
+      "community": 7,
+      "norm_label": ".load()"
+    },
+    {
+      "label": ".selectOption()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L57",
+      "id": "quiz_quizviewmodel_quizviewmodel_selectoption",
+      "community": 7,
+      "norm_label": ".selectoption()"
+    },
+    {
+      "label": ".next()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L63",
+      "id": "quiz_quizviewmodel_quizviewmodel_next",
+      "community": 7,
+      "norm_label": ".next()"
+    },
+    {
+      "label": ".previous()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L67",
+      "id": "quiz_quizviewmodel_quizviewmodel_previous",
+      "community": 7,
+      "norm_label": ".previous()"
+    },
+    {
+      "label": ".finish()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L72",
+      "id": "quiz_quizviewmodel_quizviewmodel_finish",
+      "community": 7,
+      "norm_label": ".finish()"
+    },
+    {
+      "label": ".updateContent()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L87",
+      "id": "quiz_quizviewmodel_quizviewmodel_updatecontent",
+      "community": 7,
+      "norm_label": ".updatecontent()"
+    },
+    {
+      "label": "QuizScreen.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_screens_quiz_quizscreen_kt",
+      "community": 6,
+      "norm_label": "quizscreen.kt"
+    },
+    {
+      "label": "QuizScreen()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "L52",
+      "id": "quiz_quizscreen_quizscreen",
+      "community": 6,
+      "norm_label": "quizscreen()"
+    },
+    {
+      "label": "QuizQuestionView()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "L94",
+      "id": "quiz_quizscreen_quizquestionview",
+      "community": 6,
+      "norm_label": "quizquestionview()"
+    },
+    {
+      "label": "ScoreScreen()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "L213",
+      "id": "quiz_quizscreen_scorescreen",
+      "community": 6,
+      "norm_label": "scorescreen()"
+    },
+    {
+      "label": "PercentRing()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "L255",
+      "id": "quiz_quizscreen_percentring",
+      "community": 6,
+      "norm_label": "percentring()"
+    },
+    {
+      "label": "Centered()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "L294",
+      "id": "quiz_quizscreen_centered",
+      "community": 6,
+      "norm_label": "centered()"
+    },
+    {
+      "label": "FlashcardReviewViewModel.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_screens_review_flashcardreviewviewmodel_kt",
+      "community": 2,
+      "norm_label": "flashcardreviewviewmodel.kt"
+    },
+    {
+      "label": "ReviewContent",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L15",
+      "id": "review_flashcardreviewviewmodel_reviewcontent",
+      "community": 2,
+      "norm_label": "reviewcontent"
+    },
+    {
+      "label": "FlashcardReviewViewModel",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L26",
+      "id": "review_flashcardreviewviewmodel_flashcardreviewviewmodel",
+      "community": 2,
+      "norm_label": "flashcardreviewviewmodel"
+    },
+    {
+      "label": ".load()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L38",
+      "id": "review_flashcardreviewviewmodel_flashcardreviewviewmodel_load",
+      "community": 2,
+      "norm_label": ".load()"
+    },
+    {
+      "label": ".flip()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L53",
+      "id": "review_flashcardreviewviewmodel_flashcardreviewviewmodel_flip",
+      "community": 2,
+      "norm_label": ".flip()"
+    },
+    {
+      "label": ".rate()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L56",
+      "id": "review_flashcardreviewviewmodel_flashcardreviewviewmodel_rate",
+      "community": 2,
+      "norm_label": ".rate()"
+    },
+    {
+      "label": ".update()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L72",
+      "id": "review_flashcardreviewviewmodel_flashcardreviewviewmodel_update",
+      "community": 2,
+      "norm_label": ".update()"
+    },
+    {
+      "label": "FlashcardReviewScreen.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_screens_review_flashcardreviewscreen_kt",
+      "community": 2,
+      "norm_label": "flashcardreviewscreen.kt"
+    },
+    {
+      "label": "FlashcardReviewScreen()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "L52",
+      "id": "review_flashcardreviewscreen_flashcardreviewscreen",
+      "community": 2,
+      "norm_label": "flashcardreviewscreen()"
+    },
+    {
+      "label": "ReviewView()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "L83",
+      "id": "review_flashcardreviewscreen_reviewview",
+      "community": 2,
+      "norm_label": "reviewview()"
+    },
+    {
+      "label": "SummaryView()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "L174",
+      "id": "review_flashcardreviewscreen_summaryview",
+      "community": 2,
+      "norm_label": "summaryview()"
+    },
+    {
+      "label": "RatingRow()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "L213",
+      "id": "review_flashcardreviewscreen_ratingrow",
+      "community": 2,
+      "norm_label": "ratingrow()"
+    },
+    {
+      "label": "Centered()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "L227",
+      "id": "review_flashcardreviewscreen_centered",
+      "community": 2,
+      "norm_label": "centered()"
+    },
+    {
+      "label": "StatsViewModel.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_screens_stats_statsviewmodel_kt",
+      "community": 10,
+      "norm_label": "statsviewmodel.kt"
+    },
+    {
+      "label": "StatsData",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt",
+      "source_location": "L16",
+      "id": "stats_statsviewmodel_statsdata",
+      "community": 10,
+      "norm_label": "statsdata"
+    },
+    {
+      "label": "StatsViewModel",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt",
+      "source_location": "L29",
+      "id": "stats_statsviewmodel_statsviewmodel",
+      "community": 10,
+      "norm_label": "statsviewmodel"
+    },
+    {
+      "label": ".load()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt",
+      "source_location": "L40",
+      "id": "stats_statsviewmodel_statsviewmodel_load",
+      "community": 10,
+      "norm_label": ".load()"
+    },
+    {
+      "label": ".compute()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt",
+      "source_location": "L49",
+      "id": "stats_statsviewmodel_statsviewmodel_compute",
+      "community": 10,
+      "norm_label": ".compute()"
+    },
+    {
+      "label": ".computeStreak()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt",
+      "source_location": "L85",
+      "id": "stats_statsviewmodel_statsviewmodel_computestreak",
+      "community": 10,
+      "norm_label": ".computestreak()"
+    },
+    {
+      "label": "StatsScreen.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_ui_screens_stats_statsscreen_kt",
+      "community": 8,
+      "norm_label": "statsscreen.kt"
+    },
+    {
+      "label": "StatsScreen()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "L44",
+      "id": "stats_statsscreen_statsscreen",
+      "community": 8,
+      "norm_label": "statsscreen()"
+    },
+    {
+      "label": "StatsContent()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "L73",
+      "id": "stats_statsscreen_statscontent",
+      "community": 8,
+      "norm_label": "statscontent()"
+    },
+    {
+      "label": "SectionCard()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "L117",
+      "id": "stats_statsscreen_sectioncard",
+      "community": 8,
+      "norm_label": "sectioncard()"
+    },
+    {
+      "label": "ActivityGrid()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "L133",
+      "id": "stats_statsscreen_activitygrid",
+      "community": 8,
+      "norm_label": "activitygrid()"
+    },
+    {
+      "label": "DomainRow()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "L169",
+      "id": "stats_statsscreen_domainrow",
+      "community": 8,
+      "norm_label": "domainrow()"
+    },
+    {
+      "label": "Center()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "L190",
+      "id": "stats_statsscreen_center",
+      "community": 8,
+      "norm_label": "center()"
+    },
+    {
+      "label": "SupabaseClient.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/SupabaseClient.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_data_supabaseclient_kt",
+      "community": 1,
+      "norm_label": "supabaseclient.kt"
+    },
+    {
+      "label": "SupabaseProvider",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/SupabaseClient.kt",
+      "source_location": "L18",
+      "id": "data_supabaseclient_supabaseprovider",
+      "community": 1,
+      "norm_label": "supabaseprovider"
+    },
+    {
+      "label": "Session.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/models/Session.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_data_models_session_kt",
+      "community": 0,
+      "norm_label": "session.kt"
+    },
+    {
+      "label": "Session",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/models/Session.kt",
+      "source_location": "L15",
+      "id": "models_session_session",
+      "community": 0,
+      "norm_label": "session"
+    },
+    {
+      "label": "QuizQuestion",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/models/Session.kt",
+      "source_location": "L32",
+      "id": "models_session_quizquestion",
+      "community": 0,
+      "norm_label": "quizquestion"
+    },
+    {
+      "label": "Flashcard",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/models/Session.kt",
+      "source_location": "L39",
+      "id": "models_session_flashcard",
+      "community": 0,
+      "norm_label": "flashcard"
+    },
+    {
+      "label": "QuizResults",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/models/Session.kt",
+      "source_location": "L45",
+      "id": "models_session_quizresults",
+      "community": 0,
+      "norm_label": "quizresults"
+    },
+    {
+      "label": "CardReview",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/models/Session.kt",
+      "source_location": "L53",
+      "id": "models_session_cardreview",
+      "community": 0,
+      "norm_label": "cardreview"
+    },
+    {
+      "label": "SessionRepository.kt",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L1",
+      "id": "app_src_main_java_com_learnforge_android_data_repository_sessionrepository_kt",
+      "community": 0,
+      "norm_label": "sessionrepository.kt"
+    },
+    {
+      "label": "SessionRepository",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L19",
+      "id": "repository_sessionrepository_sessionrepository",
+      "community": 0,
+      "norm_label": "sessionrepository"
+    },
+    {
+      "label": ".hasActiveSession()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L28",
+      "id": "repository_sessionrepository_sessionrepository_hasactivesession",
+      "community": 0,
+      "norm_label": ".hasactivesession()"
+    },
+    {
+      "label": ".signIn()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L33",
+      "id": "repository_sessionrepository_sessionrepository_signin",
+      "community": 0,
+      "norm_label": ".signin()"
+    },
+    {
+      "label": ".signUp()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L40",
+      "id": "repository_sessionrepository_sessionrepository_signup",
+      "community": 0,
+      "norm_label": ".signup()"
+    },
+    {
+      "label": ".signOut()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L47",
+      "id": "repository_sessionrepository_sessionrepository_signout",
+      "community": 0,
+      "norm_label": ".signout()"
+    },
+    {
+      "label": ".signInWithGoogle()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L57",
+      "id": "repository_sessionrepository_sessionrepository_signinwithgoogle",
+      "community": 0,
+      "norm_label": ".signinwithgoogle()"
+    },
+    {
+      "label": ".getSessions()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L64",
+      "id": "repository_sessionrepository_sessionrepository_getsessions",
+      "community": 0,
+      "norm_label": ".getsessions()"
+    },
+    {
+      "label": ".getSession()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L71",
+      "id": "repository_sessionrepository_sessionrepository_getsession",
+      "community": 0,
+      "norm_label": ".getsession()"
+    },
+    {
+      "label": ".saveQuizResults()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L79",
+      "id": "repository_sessionrepository_sessionrepository_savequizresults",
+      "community": 0,
+      "norm_label": ".savequizresults()"
+    },
+    {
+      "label": ".appendCardsReviewed()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L92",
+      "id": "repository_sessionrepository_sessionrepository_appendcardsreviewed",
+      "community": 0,
+      "norm_label": ".appendcardsreviewed()"
+    },
+    {
+      "label": "settings.local.json",
+      "file_type": "code",
+      "source_file": ".claude/settings.local.json",
+      "source_location": "L1",
+      "id": "claude_settings_local_json",
+      "community": 14,
+      "norm_label": "settings.local.json"
+    },
+    {
+      "label": "permissions",
+      "file_type": "code",
+      "source_file": ".claude/settings.local.json",
+      "source_location": "L2",
+      "id": "claude_settings_local_permissions",
+      "community": 14,
+      "norm_label": "permissions"
+    },
+    {
+      "label": "allow",
+      "file_type": "code",
+      "source_file": ".claude/settings.local.json",
+      "source_location": "L3",
+      "id": "claude_settings_local_permissions_allow",
+      "community": 14,
+      "norm_label": "allow"
+    },
+    {
+      "label": "LearnForge Root Project (settings.gradle.kts)",
+      "file_type": "code",
+      "source_file": "settings.gradle.kts",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "root_settings_gradle_project",
+      "community": 12,
+      "norm_label": "learnforge root project (settings.gradle.kts)"
+    },
+    {
+      "label": "Root Build Plugins (build.gradle.kts)",
+      "file_type": "code",
+      "source_file": "build.gradle.kts",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "root_buildgradle_plugins",
+      "community": 12,
+      "norm_label": "root build plugins (build.gradle.kts)"
+    },
+    {
+      "label": "App Module Build Config (app/build.gradle.kts)",
+      "file_type": "code",
+      "source_file": "app/build.gradle.kts",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "app_buildgradle_appmodule",
+      "community": 12,
+      "norm_label": "app module build config (app/build.gradle.kts)"
+    },
+    {
+      "label": "SessionRepository.hasActiveSession()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "line 28",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "repository_sessionrepository_hasactivesession",
+      "community": 1,
+      "norm_label": "sessionrepository.hasactivesession()"
+    },
+    {
+      "label": "SessionRepository.getSessions()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "line 64",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "repository_sessionrepository_getsessions",
+      "community": 0,
+      "norm_label": "sessionrepository.getsessions()"
+    },
+    {
+      "label": "SessionRepository.getSession(id)",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "line 71",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "repository_sessionrepository_getsession",
+      "community": 0,
+      "norm_label": "sessionrepository.getsession(id)"
+    },
+    {
+      "label": "SessionRepository.saveQuizResults()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "line 79",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "repository_sessionrepository_savequizresults",
+      "community": 0,
+      "norm_label": "sessionrepository.savequizresults()"
+    },
+    {
+      "label": "SessionRepository.appendCardsReviewed()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "line 92",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "repository_sessionrepository_appendcardsreviewed",
+      "community": 0,
+      "norm_label": "sessionrepository.appendcardsreviewed()"
+    },
+    {
+      "label": "LearnForgeApp (Application subclass)",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/LearnForgeApp.kt",
+      "source_location": "line 6",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "learnforgeapp_learnforgeapp_learnforgeapp",
+      "community": 1,
+      "norm_label": "learnforgeapp (application subclass)"
+    },
+    {
+      "label": "MainActivity",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "line 18",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "mainactivity_mainactivity_mainactivity",
+      "community": 1,
+      "norm_label": "mainactivity"
+    },
+    {
+      "label": "MainActivity.handleOAuthDeeplink()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "line 42",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "mainactivity_mainactivity_handleoauthdeeplink",
+      "community": 1,
+      "norm_label": "mainactivity.handleoauthdeeplink()"
+    },
+    {
+      "label": "LearnForge Android Project",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "readme_learnforge_project",
+      "community": 15,
+      "norm_label": "learnforge android project"
+    },
+    {
+      "label": "LearnForge CLAUDE.md Project Guidance",
+      "file_type": "document",
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "claude_claudemd_project_guidance",
+      "community": 15,
+      "norm_label": "learnforge claude.md project guidance"
+    },
+    {
+      "label": "Manual DI Pattern (SessionRepository passed via constructors, no Hilt)",
+      "file_type": "rationale",
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "concept_manual_di_pattern",
+      "community": 0,
+      "norm_label": "manual di pattern (sessionrepository passed via constructors, no hilt)"
+    },
+    {
+      "label": "Repository Query Isolation (all Supabase queries in SessionRepository only)",
+      "file_type": "rationale",
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "concept_repository_query_isolation",
+      "community": 0,
+      "norm_label": "repository query isolation (all supabase queries in sessionrepository only)"
+    },
+    {
+      "label": "JSONB Read-Modify-Write (no atomic array-append via REST)",
+      "file_type": "rationale",
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "concept_jsonb_read_modify_write",
+      "community": 0,
+      "norm_label": "jsonb read-modify-write (no atomic array-append via rest)"
+    },
+    {
+      "label": "Google OAuth Deep-Link Callback (com.learnforge.android://callback)",
+      "file_type": "concept",
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "concept_google_oauth_deeplink",
+      "community": 1,
+      "norm_label": "google oauth deep-link callback (com.learnforge.android://callback)"
+    },
+    {
+      "label": "BuildConfig Secrets Injection (local.properties -> BuildConfig fields)",
+      "file_type": "rationale",
+      "source_file": "app/build.gradle.kts",
+      "source_location": "line 31",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "concept_buildconfig_secrets",
+      "community": 12,
+      "norm_label": "buildconfig secrets injection (local.properties -> buildconfig fields)"
+    },
+    {
+      "label": "MVVM + StateFlow + UiState architecture pattern",
+      "file_type": "rationale",
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "concept_mvvm_stateflow_uistate",
+      "community": 11,
+      "norm_label": "mvvm + stateflow + uistate architecture pattern"
+    },
+    {
+      "label": "Splash Auth Gate (hasActiveSession check before routing)",
+      "file_type": "concept",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "line 240",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "concept_splash_auth_gate",
+      "community": 1,
+      "norm_label": "splash auth gate (hasactivesession check before routing)"
+    },
+    {
+      "label": "Supabase Row-Level Security (auth.uid() = user_id)",
+      "file_type": "concept",
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "concept_supabase_rls",
+      "community": 0,
+      "norm_label": "supabase row-level security (auth.uid() = user_id)"
+    },
+    {
+      "label": "LearnForge Color Palette",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Color.kt",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "theme_color_palette",
+      "community": 5,
+      "norm_label": "learnforge color palette"
+    },
+    {
+      "label": "Background (#07070D)",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Color.kt",
+      "source_location": "6",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "theme_color_background",
+      "community": 21,
+      "norm_label": "background (#07070d)"
+    },
+    {
+      "label": "Primary (#7C3AED purple)",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Color.kt",
+      "source_location": "10",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "theme_color_primary",
+      "community": 22,
+      "norm_label": "primary (#7c3aed purple)"
+    },
+    {
+      "label": "Secondary (#06B6D4 cyan)",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Color.kt",
+      "source_location": "11",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "theme_color_secondary",
+      "community": 23,
+      "norm_label": "secondary (#06b6d4 cyan)"
+    },
+    {
+      "label": "Typography Scale",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Type.kt",
+      "source_location": "11",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "theme_type_typography",
+      "community": 5,
+      "norm_label": "typography scale"
+    },
+    {
+      "label": "LearnForgeColorScheme (dark only)",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Theme.kt",
+      "source_location": "17",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "theme_theme_learnforgecolorscheme",
+      "community": 5,
+      "norm_label": "learnforgecolorscheme (dark only)"
+    },
+    {
+      "label": "LearnForgeShapes",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Theme.kt",
+      "source_location": "34",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "theme_theme_learnforgeshapes",
+      "community": 5,
+      "norm_label": "learnforgeshapes"
+    },
+    {
+      "label": "QuizOptionState (enum)",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/QuizOption.kt",
+      "source_location": "31",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "components_quizoption_quizoptionenum",
+      "community": 6,
+      "norm_label": "quizoptionstate (enum)"
+    },
+    {
+      "label": "MVVM Pattern (ViewModel + Screen + StateFlow)",
+      "file_type": "concept",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "concept_mvvm_pattern",
+      "community": 9,
+      "norm_label": "mvvm pattern (viewmodel + screen + stateflow)"
+    },
+    {
+      "label": "SRS Rating System (again/hard/good/easy)",
+      "file_type": "concept",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "45",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "concept_srs_rating",
+      "community": 2,
+      "norm_label": "srs rating system (again/hard/good/easy)"
+    },
+    {
+      "label": "UiState sealed class (Loading/Success/Error)",
+      "file_type": "concept",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "concept_uistate_sealed",
+      "community": 3,
+      "norm_label": "uistate sealed class (loading/success/error)"
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/LearnForgeApp.kt",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_learnforgeapp_kt",
+      "target": "android_learnforgeapp_learnforgeapp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/LearnForgeApp.kt",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "android_learnforgeapp_learnforgeapp",
+      "target": "android_learnforgeapp_learnforgeapp_oncreate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_mainactivity_kt",
+      "target": "android_mainactivity_mainactivity",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "android_mainactivity_mainactivity",
+      "target": "android_mainactivity_mainactivity_oncreate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "android_mainactivity_mainactivity",
+      "target": "android_mainactivity_mainactivity_onnewintent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "android_mainactivity_mainactivity",
+      "target": "android_mainactivity_mainactivity_handleoauthdeeplink",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "android_mainactivity_mainactivity_oncreate",
+      "target": "android_mainactivity_mainactivity_handleoauthdeeplink",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "android_mainactivity_mainactivity_oncreate",
+      "target": "theme_theme_learnforgetheme"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "android_mainactivity_mainactivity_oncreate",
+      "target": "navigation_learnforgenavgraph_learnforgenavgraph"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "android_mainactivity_mainactivity_onnewintent",
+      "target": "android_mainactivity_mainactivity_handleoauthdeeplink",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/UiState.kt",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_uistate_kt",
+      "target": "ui_uistate_uistate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/UiState.kt",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_uistate_kt",
+      "target": "ui_uistate_loading",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/UiState.kt",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_uistate_kt",
+      "target": "ui_uistate_success",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/UiState.kt",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_uistate_kt",
+      "target": "ui_uistate_error",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/UiState.kt",
+      "source_location": "line 7",
+      "weight": 1.0,
+      "source": "ui_uistate_uistate",
+      "target": "concept_mvvm_stateflow_uistate"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Theme.kt",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_theme_theme_kt",
+      "target": "theme_theme_learnforgetheme",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Theme.kt",
+      "source_location": "59",
+      "weight": 1.0,
+      "source": "theme_theme_learnforgetheme",
+      "target": "theme_theme_learnforgecolorscheme"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Theme.kt",
+      "source_location": "60",
+      "weight": 1.0,
+      "source": "theme_theme_learnforgetheme",
+      "target": "theme_type_typography"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Theme.kt",
+      "source_location": "61",
+      "weight": 1.0,
+      "source": "theme_theme_learnforgetheme",
+      "target": "theme_theme_learnforgeshapes"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L65",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_navigation_learnforgenavgraph_kt",
+      "target": "navigation_learnforgenavgraph_routes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L80",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_navigation_learnforgenavgraph_kt",
+      "target": "navigation_learnforgenavgraph_bottomtab",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L87",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_navigation_learnforgenavgraph_kt",
+      "target": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L222",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_navigation_learnforgenavgraph_kt",
+      "target": "navigation_learnforgenavgraph_sessioncomposable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L235",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_navigation_learnforgenavgraph_kt",
+      "target": "navigation_learnforgenavgraph_factory",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L239",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_navigation_learnforgenavgraph_kt",
+      "target": "navigation_learnforgenavgraph_splashscreen",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L75",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_routes",
+      "target": "navigation_learnforgenavgraph_routes_detail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_routes",
+      "target": "navigation_learnforgenavgraph_routes_quiz",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L77",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_routes",
+      "target": "navigation_learnforgenavgraph_routes_review",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "line 104",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "navigation_learnforgenavgraph_routes"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L181",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "navigation_learnforgenavgraph_routes_detail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L201",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "navigation_learnforgenavgraph_routes_quiz",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L202",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "navigation_learnforgenavgraph_routes_review",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L150",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "navigation_learnforgenavgraph_splashscreen",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L166",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "navigation_learnforgenavgraph_factory",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L195",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "navigation_learnforgenavgraph_sessioncomposable",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "line 91",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "repository_sessionrepository_sessionrepository"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L166",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "auth_authviewmodel_authviewmodel"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L167",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "auth_authscreen_authscreen"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L178",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "home_homeviewmodel_homeviewmodel"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L179",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "home_homescreen_homescreen"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L191",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "stats_statsviewmodel_statsviewmodel"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L192",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "stats_statsscreen_statsscreen"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L197",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "detail_sessiondetailviewmodel_sessiondetailviewmodel"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L198",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "detail_sessiondetailscreen_sessiondetailscreen"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L208",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "quiz_quizviewmodel_quizviewmodel"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L209",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "quiz_quizscreen_quizscreen"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L214",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "review_flashcardreviewviewmodel_flashcardreviewviewmodel"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "L215",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "review_flashcardreviewscreen_flashcardreviewscreen"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "line 101",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "data_supabaseclient_supabaseprovider"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "line 99",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "concept_google_oauth_deeplink"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "line 28",
+      "weight": 1.0,
+      "source": "mainactivity_mainactivity_mainactivity",
+      "target": "navigation_learnforgenavgraph_learnforgenavgraph"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "line 90",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_learnforgenavgraph",
+      "target": "concept_manual_di_pattern"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "line 246",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_splashscreen",
+      "target": "repository_sessionrepository_hasactivesession"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": "line 240",
+      "weight": 1.0,
+      "source": "navigation_learnforgenavgraph_splashscreen",
+      "target": "concept_splash_auth_gate"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/SessionCard.kt",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_components_sessioncard_kt",
+      "target": "components_sessioncard_formattimestamp",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/SessionCard.kt",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_components_sessioncard_kt",
+      "target": "components_sessioncard_sessioncard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/SessionCard.kt",
+      "source_location": "L91",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_components_sessioncard_kt",
+      "target": "components_sessioncard_countbadge",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/SessionCard.kt",
+      "source_location": "68",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "components_sessioncard_sessioncard",
+      "target": "components_sessioncard_formattimestamp"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/SessionCard.kt",
+      "source_location": "79",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "components_sessioncard_sessioncard",
+      "target": "components_sessioncard_countbadge"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeScreen.kt",
+      "source_location": "129",
+      "weight": 1.0,
+      "source": "home_homescreen_homescreen",
+      "target": "components_sessioncard_sessioncard"
+    },
+    {
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/SessionCard.kt",
+      "source_location": null,
+      "weight": 0.75,
+      "source": "components_sessioncard_sessioncard",
+      "target": "components_statcard_statcard"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/StatCard.kt",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_components_statcard_kt",
+      "target": "components_statcard_statcard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt",
+      "source_location": "153",
+      "weight": 1.0,
+      "source": "detail_sessiondetailscreen_detailcontent",
+      "target": "components_statcard_statcard"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "85",
+      "weight": 1.0,
+      "source": "stats_statsscreen_statscontent",
+      "target": "components_statcard_statcard"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/QuizOption.kt",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_components_quizoption_kt",
+      "target": "components_quizoption_quizoptionstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/QuizOption.kt",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_components_quizoption_kt",
+      "target": "components_quizoption_quizoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "164",
+      "weight": 1.0,
+      "source": "quiz_quizscreen_quizquestionview",
+      "target": "components_quizoption_quizoption"
+    },
+    {
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.65,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/FlashCard.kt",
+      "source_location": null,
+      "weight": 0.65,
+      "source": "components_flashcard_flashcard",
+      "target": "components_quizoption_quizoption"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/FlashCard.kt",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_components_flashcard_kt",
+      "target": "components_flashcard_flashcard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/FlashCard.kt",
+      "source_location": "L80",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_components_flashcard_kt",
+      "target": "components_flashcard_facecontent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/components/FlashCard.kt",
+      "source_location": "69",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "components_flashcard_flashcard",
+      "target": "components_flashcard_facecontent"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "131",
+      "weight": 1.0,
+      "source": "review_flashcardreviewscreen_reviewview",
+      "target": "components_flashcard_flashcard"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_auth_authviewmodel_kt",
+      "target": "auth_authviewmodel_authmode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_auth_authviewmodel_kt",
+      "target": "auth_authviewmodel_authstate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_auth_authviewmodel_kt",
+      "target": "auth_authviewmodel_authviewmodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "70",
+      "weight": 1.0,
+      "source": "auth_authviewmodel_authviewmodel",
+      "target": "auth_authviewmodel_authmode"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "29",
+      "weight": 1.0,
+      "source": "auth_authviewmodel_authviewmodel",
+      "target": "auth_authviewmodel_authstate"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "auth_authviewmodel_authviewmodel",
+      "target": "auth_authviewmodel_authviewmodel_onemailchange",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "auth_authviewmodel_authviewmodel",
+      "target": "auth_authviewmodel_authviewmodel_onpasswordchange",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "auth_authviewmodel_authviewmodel",
+      "target": "auth_authviewmodel_authviewmodel_onconfirmchange",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "auth_authviewmodel_authviewmodel",
+      "target": "auth_authviewmodel_authviewmodel_signinwithgoogle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L50",
+      "weight": 1.0,
+      "source": "auth_authviewmodel_authviewmodel",
+      "target": "auth_authviewmodel_authviewmodel_togglemode",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "auth_authviewmodel_authviewmodel",
+      "target": "auth_authviewmodel_authviewmodel_submit",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L97",
+      "weight": 1.0,
+      "source": "auth_authviewmodel_authviewmodel",
+      "target": "auth_authviewmodel_authviewmodel_validate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthScreen.kt",
+      "source_location": "54",
+      "weight": 1.0,
+      "source": "auth_authscreen_authscreen",
+      "target": "auth_authviewmodel_authviewmodel"
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": null,
+      "weight": 0.95,
+      "source": "auth_authviewmodel_authviewmodel",
+      "target": "concept_mvvm_pattern"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthViewModel.kt",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "auth_authviewmodel_authviewmodel_submit",
+      "target": "auth_authviewmodel_authviewmodel_validate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthScreen.kt",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_auth_authscreen_kt",
+      "target": "auth_authscreen_authscreen",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthScreen.kt",
+      "source_location": "L220",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_auth_authscreen_kt",
+      "target": "auth_authscreen_authfield",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/auth/AuthScreen.kt",
+      "source_location": "103",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "auth_authscreen_authscreen",
+      "target": "auth_authscreen_authfield"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_home_homeviewmodel_kt",
+      "target": "home_homeviewmodel_homeviewmodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "home_homeviewmodel_homeviewmodel",
+      "target": "home_homeviewmodel_homeviewmodel_onquerychange",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "home_homeviewmodel_homeviewmodel",
+      "target": "home_homeviewmodel_homeviewmodel_load",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt",
+      "source_location": "L43",
+      "weight": 1.0,
+      "source": "home_homeviewmodel_homeviewmodel",
+      "target": "home_homeviewmodel_homeviewmodel_refresh",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "home_homeviewmodel_homeviewmodel",
+      "target": "home_homeviewmodel_homeviewmodel_filter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "home_homeviewmodel_homeviewmodel",
+      "target": "home_homeviewmodel_homeviewmodel_signout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeScreen.kt",
+      "source_location": "52",
+      "weight": 1.0,
+      "source": "home_homescreen_homescreen",
+      "target": "home_homeviewmodel_homeviewmodel"
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt",
+      "source_location": null,
+      "weight": 0.95,
+      "source": "home_homeviewmodel_homeviewmodel",
+      "target": "concept_mvvm_pattern"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt",
+      "source_location": "17",
+      "weight": 1.0,
+      "source": "home_homeviewmodel_homeviewmodel",
+      "target": "concept_uistate_sealed"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L74",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository_getsession",
+      "target": "home_homeviewmodel_homeviewmodel_filter"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L83",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository_savequizresults",
+      "target": "home_homeviewmodel_homeviewmodel_filter"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L98",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository_appendcardsreviewed",
+      "target": "home_homeviewmodel_homeviewmodel_filter"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeScreen.kt",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_home_homescreen_kt",
+      "target": "home_homescreen_homescreen",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeScreen.kt",
+      "source_location": "L140",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_home_homescreen_kt",
+      "target": "home_homescreen_centerbox",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeScreen.kt",
+      "source_location": "L150",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_home_homescreen_kt",
+      "target": "home_homescreen_emptystate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeScreen.kt",
+      "source_location": "L112",
+      "weight": 1.0,
+      "source": "home_homescreen_homescreen",
+      "target": "home_homescreen_centerbox",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeScreen.kt",
+      "source_location": "L120",
+      "weight": 1.0,
+      "source": "home_homescreen_homescreen",
+      "target": "home_homescreen_emptystate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailViewModel.kt",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_detail_sessiondetailviewmodel_kt",
+      "target": "detail_sessiondetailviewmodel_sessiondetailviewmodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailViewModel.kt",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "detail_sessiondetailviewmodel_sessiondetailviewmodel",
+      "target": "detail_sessiondetailviewmodel_sessiondetailviewmodel_load",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt",
+      "source_location": "60",
+      "weight": 1.0,
+      "source": "detail_sessiondetailscreen_sessiondetailscreen",
+      "target": "detail_sessiondetailviewmodel_sessiondetailviewmodel"
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailViewModel.kt",
+      "source_location": null,
+      "weight": 0.95,
+      "source": "detail_sessiondetailviewmodel_sessiondetailviewmodel",
+      "target": "concept_mvvm_pattern"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_detail_sessiondetailscreen_kt",
+      "target": "detail_sessiondetailscreen_sessiondetailscreen",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt",
+      "source_location": "L89",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_detail_sessiondetailscreen_kt",
+      "target": "detail_sessiondetailscreen_detailcontent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt",
+      "source_location": "L186",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_detail_sessiondetailscreen_kt",
+      "target": "detail_sessiondetailscreen_actionbutton",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt",
+      "source_location": "L210",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_detail_sessiondetailscreen_kt",
+      "target": "detail_sessiondetailscreen_center",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt",
+      "source_location": "L81",
+      "weight": 1.0,
+      "source": "detail_sessiondetailscreen_sessiondetailscreen",
+      "target": "detail_sessiondetailscreen_center",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt",
+      "source_location": "83",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "detail_sessiondetailscreen_sessiondetailscreen",
+      "target": "detail_sessiondetailscreen_detailcontent"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt",
+      "source_location": "L128",
+      "weight": 1.0,
+      "source": "detail_sessiondetailscreen_detailcontent",
+      "target": "detail_sessiondetailscreen_actionbutton",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_quiz_quizviewmodel_kt",
+      "target": "quiz_quizviewmodel_quizcontent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_quiz_quizviewmodel_kt",
+      "target": "quiz_quizviewmodel_quizviewmodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L50",
+      "weight": 1.0,
+      "source": "quiz_quizviewmodel_quizviewmodel_load",
+      "target": "quiz_quizviewmodel_quizcontent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "35",
+      "weight": 1.0,
+      "source": "quiz_quizviewmodel_quizviewmodel",
+      "target": "quiz_quizviewmodel_quizcontent"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "quiz_quizviewmodel_quizviewmodel",
+      "target": "quiz_quizviewmodel_quizviewmodel_load",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "quiz_quizviewmodel_quizviewmodel",
+      "target": "quiz_quizviewmodel_quizviewmodel_selectoption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L63",
+      "weight": 1.0,
+      "source": "quiz_quizviewmodel_quizviewmodel",
+      "target": "quiz_quizviewmodel_quizviewmodel_next",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "quiz_quizviewmodel_quizviewmodel",
+      "target": "quiz_quizviewmodel_quizviewmodel_previous",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L72",
+      "weight": 1.0,
+      "source": "quiz_quizviewmodel_quizviewmodel",
+      "target": "quiz_quizviewmodel_quizviewmodel_finish",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L87",
+      "weight": 1.0,
+      "source": "quiz_quizviewmodel_quizviewmodel",
+      "target": "quiz_quizviewmodel_quizviewmodel_updatecontent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "57",
+      "weight": 1.0,
+      "source": "quiz_quizscreen_quizscreen",
+      "target": "quiz_quizviewmodel_quizviewmodel"
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": null,
+      "weight": 0.95,
+      "source": "quiz_quizviewmodel_quizviewmodel",
+      "target": "concept_mvvm_pattern"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "35",
+      "weight": 1.0,
+      "source": "quiz_quizviewmodel_quizviewmodel",
+      "target": "concept_uistate_sealed"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "quiz_quizviewmodel_quizviewmodel_selectoption",
+      "target": "quiz_quizviewmodel_quizviewmodel_updatecontent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L63",
+      "weight": 1.0,
+      "source": "quiz_quizviewmodel_quizviewmodel_next",
+      "target": "quiz_quizviewmodel_quizviewmodel_updatecontent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "quiz_quizviewmodel_quizviewmodel_previous",
+      "target": "quiz_quizviewmodel_quizviewmodel_updatecontent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L74",
+      "weight": 1.0,
+      "source": "quiz_quizviewmodel_quizviewmodel_finish",
+      "target": "quiz_quizviewmodel_quizviewmodel_updatecontent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizViewModel.kt",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "quiz_quizviewmodel_quizviewmodel_finish",
+      "target": "models_session_quizresults"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_quiz_quizscreen_kt",
+      "target": "quiz_quizscreen_quizscreen",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "L94",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_quiz_quizscreen_kt",
+      "target": "quiz_quizscreen_quizquestionview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "L213",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_quiz_quizscreen_kt",
+      "target": "quiz_quizscreen_scorescreen",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "L255",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_quiz_quizscreen_kt",
+      "target": "quiz_quizscreen_percentring",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "L294",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_quiz_quizscreen_kt",
+      "target": "quiz_quizscreen_centered",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "quiz_quizscreen_quizscreen",
+      "target": "quiz_quizscreen_centered",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "75",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "quiz_quizscreen_quizscreen",
+      "target": "quiz_quizscreen_scorescreen"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "80",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "quiz_quizscreen_quizscreen",
+      "target": "quiz_quizscreen_quizquestionview"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "159",
+      "weight": 1.0,
+      "source": "quiz_quizscreen_quizquestionview",
+      "target": "components_quizoption_quizoptionenum"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": "237",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "quiz_quizscreen_scorescreen",
+      "target": "quiz_quizscreen_percentring"
+    },
+    {
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/quiz/QuizScreen.kt",
+      "source_location": null,
+      "weight": 0.85,
+      "source": "quiz_quizscreen_scorescreen",
+      "target": "review_flashcardreviewscreen_summaryview"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_review_flashcardreviewviewmodel_kt",
+      "target": "review_flashcardreviewviewmodel_reviewcontent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_review_flashcardreviewviewmodel_kt",
+      "target": "review_flashcardreviewviewmodel_flashcardreviewviewmodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "review_flashcardreviewviewmodel_flashcardreviewviewmodel_load",
+      "target": "review_flashcardreviewviewmodel_reviewcontent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "31",
+      "weight": 1.0,
+      "source": "review_flashcardreviewviewmodel_flashcardreviewviewmodel",
+      "target": "review_flashcardreviewviewmodel_reviewcontent"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L38",
+      "weight": 1.0,
+      "source": "review_flashcardreviewviewmodel_flashcardreviewviewmodel",
+      "target": "review_flashcardreviewviewmodel_flashcardreviewviewmodel_load",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "review_flashcardreviewviewmodel_flashcardreviewviewmodel",
+      "target": "review_flashcardreviewviewmodel_flashcardreviewviewmodel_flip",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L56",
+      "weight": 1.0,
+      "source": "review_flashcardreviewviewmodel_flashcardreviewviewmodel",
+      "target": "review_flashcardreviewviewmodel_flashcardreviewviewmodel_rate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L72",
+      "weight": 1.0,
+      "source": "review_flashcardreviewviewmodel_flashcardreviewviewmodel",
+      "target": "review_flashcardreviewviewmodel_flashcardreviewviewmodel_update",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "57",
+      "weight": 1.0,
+      "source": "review_flashcardreviewscreen_flashcardreviewscreen",
+      "target": "review_flashcardreviewviewmodel_flashcardreviewviewmodel"
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": null,
+      "weight": 0.95,
+      "source": "review_flashcardreviewviewmodel_flashcardreviewviewmodel",
+      "target": "concept_mvvm_pattern"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "56",
+      "weight": 1.0,
+      "source": "review_flashcardreviewviewmodel_flashcardreviewviewmodel",
+      "target": "concept_srs_rating"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "31",
+      "weight": 1.0,
+      "source": "review_flashcardreviewviewmodel_flashcardreviewviewmodel",
+      "target": "concept_uistate_sealed"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "review_flashcardreviewviewmodel_flashcardreviewviewmodel_flip",
+      "target": "review_flashcardreviewviewmodel_flashcardreviewviewmodel_update",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L62",
+      "weight": 1.0,
+      "source": "review_flashcardreviewviewmodel_flashcardreviewviewmodel_rate",
+      "target": "review_flashcardreviewviewmodel_flashcardreviewviewmodel_update",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewViewModel.kt",
+      "source_location": "L58",
+      "weight": 1.0,
+      "source": "review_flashcardreviewviewmodel_flashcardreviewviewmodel_rate",
+      "target": "models_session_cardreview"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "L52",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_review_flashcardreviewscreen_kt",
+      "target": "review_flashcardreviewscreen_flashcardreviewscreen",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "L83",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_review_flashcardreviewscreen_kt",
+      "target": "review_flashcardreviewscreen_reviewview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "L174",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_review_flashcardreviewscreen_kt",
+      "target": "review_flashcardreviewscreen_summaryview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "L213",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_review_flashcardreviewscreen_kt",
+      "target": "review_flashcardreviewscreen_ratingrow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "L227",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_review_flashcardreviewscreen_kt",
+      "target": "review_flashcardreviewscreen_centered",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "review_flashcardreviewscreen_flashcardreviewscreen",
+      "target": "review_flashcardreviewscreen_centered",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "74",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "review_flashcardreviewscreen_flashcardreviewscreen",
+      "target": "review_flashcardreviewscreen_summaryview"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "76",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "review_flashcardreviewscreen_flashcardreviewscreen",
+      "target": "review_flashcardreviewscreen_reviewview"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "45",
+      "weight": 1.0,
+      "source": "review_flashcardreviewscreen_reviewview",
+      "target": "concept_srs_rating"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/review/FlashcardReviewScreen.kt",
+      "source_location": "L197",
+      "weight": 1.0,
+      "source": "review_flashcardreviewscreen_summaryview",
+      "target": "review_flashcardreviewscreen_ratingrow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_stats_statsviewmodel_kt",
+      "target": "stats_statsviewmodel_statsdata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_stats_statsviewmodel_kt",
+      "target": "stats_statsviewmodel_statsviewmodel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt",
+      "source_location": "L64",
+      "weight": 1.0,
+      "source": "stats_statsviewmodel_statsviewmodel_compute",
+      "target": "stats_statsviewmodel_statsdata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt",
+      "source_location": "33",
+      "weight": 1.0,
+      "source": "stats_statsviewmodel_statsviewmodel",
+      "target": "stats_statsviewmodel_statsdata"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "stats_statsviewmodel_statsviewmodel",
+      "target": "stats_statsviewmodel_statsviewmodel_load",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "stats_statsviewmodel_statsviewmodel",
+      "target": "stats_statsviewmodel_statsviewmodel_compute",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt",
+      "source_location": "L85",
+      "weight": 1.0,
+      "source": "stats_statsviewmodel_statsviewmodel",
+      "target": "stats_statsviewmodel_statsviewmodel_computestreak",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "49",
+      "weight": 1.0,
+      "source": "stats_statsscreen_statsscreen",
+      "target": "stats_statsviewmodel_statsviewmodel"
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt",
+      "source_location": null,
+      "weight": 0.95,
+      "source": "stats_statsviewmodel_statsviewmodel",
+      "target": "concept_mvvm_pattern"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "stats_statsviewmodel_statsviewmodel_load",
+      "target": "stats_statsviewmodel_statsviewmodel_compute",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsViewModel.kt",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "stats_statsviewmodel_statsviewmodel_compute",
+      "target": "stats_statsviewmodel_statsviewmodel_computestreak",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_stats_statsscreen_kt",
+      "target": "stats_statsscreen_statsscreen",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "L73",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_stats_statsscreen_kt",
+      "target": "stats_statsscreen_statscontent",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "L117",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_stats_statsscreen_kt",
+      "target": "stats_statsscreen_sectioncard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "L133",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_stats_statsscreen_kt",
+      "target": "stats_statsscreen_activitygrid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "L169",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_stats_statsscreen_kt",
+      "target": "stats_statsscreen_domainrow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "L190",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_ui_screens_stats_statsscreen_kt",
+      "target": "stats_statsscreen_center",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "L65",
+      "weight": 1.0,
+      "source": "stats_statsscreen_statsscreen",
+      "target": "stats_statsscreen_center",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "67",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stats_statsscreen_statsscreen",
+      "target": "stats_statsscreen_statscontent"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "L96",
+      "weight": 1.0,
+      "source": "stats_statsscreen_statscontent",
+      "target": "stats_statsscreen_sectioncard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "97",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "stats_statsscreen_statscontent",
+      "target": "stats_statsscreen_activitygrid"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/stats/StatsScreen.kt",
+      "source_location": "L105",
+      "weight": 1.0,
+      "source": "stats_statsscreen_statscontent",
+      "target": "stats_statsscreen_domainrow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/SupabaseClient.kt",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_data_supabaseclient_kt",
+      "target": "data_supabaseclient_supabaseprovider",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/build.gradle.kts",
+      "source_location": "line 31",
+      "weight": 1.0,
+      "source": "concept_buildconfig_secrets",
+      "target": "data_supabaseclient_supabaseprovider"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "line 20",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository",
+      "target": "data_supabaseclient_supabaseprovider"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/LearnForgeApp.kt",
+      "source_location": "line 11",
+      "weight": 1.0,
+      "source": "learnforgeapp_learnforgeapp_learnforgeapp",
+      "target": "data_supabaseclient_supabaseprovider"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "line 45",
+      "weight": 1.0,
+      "source": "mainactivity_mainactivity_handleoauthdeeplink",
+      "target": "data_supabaseclient_supabaseprovider"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/models/Session.kt",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_data_models_session_kt",
+      "target": "models_session_session",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/models/Session.kt",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_data_models_session_kt",
+      "target": "models_session_quizquestion",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/models/Session.kt",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_data_models_session_kt",
+      "target": "models_session_flashcard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/models/Session.kt",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_data_models_session_kt",
+      "target": "models_session_quizresults",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/models/Session.kt",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_data_models_session_kt",
+      "target": "models_session_cardreview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "line 6",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository",
+      "target": "models_session_session"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/data/models/Session.kt",
+      "source_location": "line 24",
+      "weight": 1.0,
+      "source": "models_session_session",
+      "target": "models_session_quizquestion"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/data/models/Session.kt",
+      "source_location": "line 25",
+      "weight": 1.0,
+      "source": "models_session_session",
+      "target": "models_session_flashcard"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/data/models/Session.kt",
+      "source_location": "line 26",
+      "weight": 1.0,
+      "source": "models_session_session",
+      "target": "models_session_quizresults"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/data/models/Session.kt",
+      "source_location": "line 27",
+      "weight": 1.0,
+      "source": "models_session_session",
+      "target": "models_session_cardreview"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "line 4",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository",
+      "target": "models_session_quizresults"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "line 4",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository",
+      "target": "models_session_cardreview"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "app_src_main_java_com_learnforge_android_data_repository_sessionrepository_kt",
+      "target": "repository_sessionrepository_sessionrepository",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository",
+      "target": "repository_sessionrepository_sessionrepository_hasactivesession",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository",
+      "target": "repository_sessionrepository_sessionrepository_signin",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L40",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository",
+      "target": "repository_sessionrepository_sessionrepository_signup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository",
+      "target": "repository_sessionrepository_sessionrepository_signout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository",
+      "target": "repository_sessionrepository_sessionrepository_signinwithgoogle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L64",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository",
+      "target": "repository_sessionrepository_sessionrepository_getsessions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L71",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository",
+      "target": "repository_sessionrepository_sessionrepository_getsession",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L79",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository",
+      "target": "repository_sessionrepository_sessionrepository_savequizresults",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L92",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository",
+      "target": "repository_sessionrepository_sessionrepository_appendcardsreviewed",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "concept_repository_query_isolation",
+      "target": "repository_sessionrepository_sessionrepository"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "line 28",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_hasactivesession",
+      "target": "repository_sessionrepository_sessionrepository"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "line 64",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_getsessions",
+      "target": "repository_sessionrepository_sessionrepository"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "line 71",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_getsession",
+      "target": "repository_sessionrepository_sessionrepository"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "line 79",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_savequizresults",
+      "target": "repository_sessionrepository_sessionrepository"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "line 92",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_appendcardsreviewed",
+      "target": "repository_sessionrepository_sessionrepository"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "concept_manual_di_pattern",
+      "target": "repository_sessionrepository_sessionrepository"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "L93",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_sessionrepository_appendcardsreviewed",
+      "target": "repository_sessionrepository_sessionrepository_getsession",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".claude/settings.local.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "claude_settings_local_json",
+      "target": "claude_settings_local_permissions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".claude/settings.local.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "claude_settings_local_permissions",
+      "target": "claude_settings_local_permissions_allow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "settings.gradle.kts",
+      "source_location": "line 23",
+      "weight": 1.0,
+      "source": "root_settings_gradle_project",
+      "target": "app_buildgradle_appmodule"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/build.gradle.kts",
+      "source_location": "line 4",
+      "weight": 1.0,
+      "source": "app_buildgradle_appmodule",
+      "target": "root_buildgradle_plugins"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/build.gradle.kts",
+      "source_location": "line 31",
+      "weight": 1.0,
+      "source": "app_buildgradle_appmodule",
+      "target": "concept_buildconfig_secrets"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "concept_supabase_rls",
+      "target": "repository_sessionrepository_getsessions"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt",
+      "source_location": "line 93",
+      "weight": 1.0,
+      "source": "repository_sessionrepository_appendcardsreviewed",
+      "target": "repository_sessionrepository_getsession"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "concept_jsonb_read_modify_write",
+      "target": "repository_sessionrepository_appendcardsreviewed"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "line 23",
+      "weight": 1.0,
+      "source": "mainactivity_mainactivity_mainactivity",
+      "target": "mainactivity_mainactivity_handleoauthdeeplink"
+    },
+    {
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/MainActivity.kt",
+      "source_location": "line 42",
+      "weight": 1.0,
+      "source": "mainactivity_mainactivity_handleoauthdeeplink",
+      "target": "concept_google_oauth_deeplink"
+    },
+    {
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 0.85,
+      "source": "readme_learnforge_project",
+      "target": "claude_claudemd_project_guidance"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt",
+      "source_location": null,
+      "weight": 0.75,
+      "source": "concept_splash_auth_gate",
+      "target": "concept_google_oauth_deeplink"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Theme.kt",
+      "source_location": "17",
+      "weight": 1.0,
+      "source": "theme_theme_learnforgecolorscheme",
+      "target": "theme_color_palette"
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "hyperedge_auth_flow",
+      "label": "Google OAuth Flow: MainActivity handles deeplink -> SupabaseProvider processes auth -> NavGraph observes sessionStatus and routes to Home",
+      "nodes": [
+        "mainactivity_mainactivity_handleoauthdeeplink",
+        "data_supabaseclient_supabaseprovider",
+        "navigation_learnforgenavgraph_learnforgenavgraph",
+        "concept_google_oauth_deeplink"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md"
+    },
+    {
+      "id": "hyperedge_session_data_layer",
+      "label": "Session data layer: SupabaseProvider client -> SessionRepository queries -> Session/sub-models decoded via kotlinx.serialization",
+      "nodes": [
+        "data_supabaseclient_supabaseprovider",
+        "repository_sessionrepository_sessionrepository",
+        "models_session_session"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/data/repository/SessionRepository.kt"
+    },
+    {
+      "id": "hyperedge_manual_di_nav",
+      "label": "Manual DI: LearnForgeNavGraph instantiates one SessionRepository and passes it to all ViewModels via factory lambdas",
+      "nodes": [
+        "navigation_learnforgenavgraph_learnforgenavgraph",
+        "repository_sessionrepository_sessionrepository",
+        "concept_manual_di_pattern"
+      ],
+      "relation": "implement",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/navigation/LearnForgeNavGraph.kt"
+    },
+    {
+      "id": "hyperedge_mvvm_screens",
+      "label": "MVVM Screen Trio: ViewModel + Screen + Repository pattern used across all feature screens",
+      "nodes": [
+        "concept_mvvm_pattern",
+        "concept_uistate_sealed",
+        "home_homeviewmodel_homeviewmodel",
+        "home_homescreen_homescreen",
+        "quiz_quizviewmodel_quizviewmodel",
+        "quiz_quizscreen_quizscreen",
+        "review_flashcardreviewviewmodel_flashcardreviewviewmodel",
+        "review_flashcardreviewscreen_flashcardreviewscreen",
+        "stats_statsviewmodel_statsviewmodel",
+        "stats_statsscreen_statsscreen"
+      ],
+      "relation": "implement",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.95,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/home/HomeViewModel.kt"
+    },
+    {
+      "id": "hyperedge_design_system",
+      "label": "Design System: Color palette + Typography + Theme applied across all UI components",
+      "nodes": [
+        "theme_color_palette",
+        "theme_type_typography",
+        "theme_theme_learnforgecolorscheme",
+        "theme_theme_learnforgeshapes",
+        "theme_theme_learnforgetheme"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/theme/Theme.kt"
+    },
+    {
+      "id": "hyperedge_study_flow",
+      "label": "Study Flow: SessionDetailScreen routes to QuizScreen and FlashcardReviewScreen as primary study modes",
+      "nodes": [
+        "detail_sessiondetailscreen_sessiondetailscreen",
+        "quiz_quizscreen_quizscreen",
+        "review_flashcardreviewscreen_flashcardreviewscreen"
+      ],
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "app/src/main/java/com/learnforge/android/ui/screens/detail/SessionDetailScreen.kt"
+    }
+  ],
+  "built_at_commit": "2fe83ae64e4404fc618072843bb6e45fa78a613b"
+}
